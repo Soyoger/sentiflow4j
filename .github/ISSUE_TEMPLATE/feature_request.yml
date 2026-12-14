@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a strategy, a rule, or an API change
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SentiFlow4J mirrors the Python reference [SentiFlow](https://github.com/Soyoger/sentiflow). If the rule you want
+        already exists there, say so — it makes the port much easier to plan.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you solving
+      description: The streaming scenario that breaks today, with example input if you have it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+      description: The behaviour or API you want, and how you would use it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: python-side
+    attributes:
+      label: Does the Python reference already do this
+      options:
+        - Yes, the Python version has it
+        - No, it is new on both sides
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Optional. Workarounds with custom strategies, other libraries, or why a custom strategy is not enough.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues for this request.
+          required: true

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.soyoger</groupId>
+        <artifactId>sentiflow4j-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>sentiflow4j</artifactId>
+    <packaging>jar</packaging>
+
+    <name>SentiFlow4J</name>
+    <description>Split streaming LLM token output into complete sentences and blocks.</description>
+    <url>https://github.com/Soyoger/sentiflow4j</url>
+
+    <!-- Stated explicitly: Maven appends the module artifactId to an inherited url / scm.url. -->
+    <scm>
+        <connection>scm:git:https://github.com/Soyoger/sentiflow4j.git</connection>
+        <developerConnection>scm:git:git@github.com:Soyoger/sentiflow4j.git</developerConnection>
+        <url>https://github.com/Soyoger/sentiflow4j</url>
+        <tag>v1.0.0</tag>
+    </scm>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <!-- mvn -Prelease deploy — Central requires sources and Javadoc next to the jar.
+             Signing is configured once in the parent POM. -->
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <configuration>
+                            <doclint>none</doclint>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

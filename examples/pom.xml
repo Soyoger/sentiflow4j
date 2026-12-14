@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.soyoger</groupId>
+        <artifactId>sentiflow4j-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>sentiflow4j-examples</artifactId>
+    <packaging>jar</packaging>
+
+    <name>SentiFlow4J Examples</name>
+    <description>Runnable demos for SentiFlow4J. Not part of the published library.</description>
+
+    <properties>
+        <openai-java.version>4.8.0</openai-java.version>
+        <!-- 默认入口；命令行 -Dexec.mainClass=... 可覆盖为任意示例。 -->
+        <exec.mainClass>io.github.soyoger.sentiflow.examples.en.DefaultStrategy</exec.mainClass>
+    </properties>
+
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.soyoger</groupId>
+            <artifactId>sentiflow4j</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.openai</groupId>
+            <artifactId>openai-java</artifactId>
+            <version>${openai-java.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.25.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.25.5</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>en</id>
+                        <configuration>
+                            <mainClass>io.github.soyoger.sentiflow.examples.en.DefaultStrategy</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>zh</id>
+                        <configuration>
+                            <mainClass>io.github.soyoger.sentiflow.examples.zh.DefaultStrategy</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>deepseek</id>
+                        <configuration>
+                            <mainClass>io.github.soyoger.sentiflow.examples.zh.DeepSeekDefaultStrategy</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- The demos are never published; keep them out of the Central bundle. -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <skipPublishing>true</skipPublishing>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
