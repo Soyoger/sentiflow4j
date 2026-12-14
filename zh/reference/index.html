@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/zh/reference/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>参考手册 - SentiFlow4J</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u53c2\u8003\u624b\u518c";
+        var mkdocs_page_input_path = "zh/reference.md";
+        var mkdocs_page_url = "/sentiflow4j/zh/reference/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">快速开始</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">使用指南</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">参考手册</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-公开-api">1. 公开 API</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#流类">流类</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#异步门面">异步门面</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#迭代器包装">迭代器包装</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#策略解析">策略解析</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#门面入口">门面入口</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-策略模型">2. 策略模型</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#window">Window</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#strategy">Strategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowstrategy">WindowStrategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#文本处理开关">文本处理开关</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#不可变派生">不可变派生</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-内置策略">3. 内置策略</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#常规策略">常规策略</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#窗口策略">窗口策略</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#共用默认值">共用默认值</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-切点选择">4. 切点选择</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#direct">direct</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nearest">nearest</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-枚举">5. 枚举</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#timing">Timing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowcut">WindowCut</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowmode">WindowMode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streamformat">StreamFormat</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streammode">StreamMode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streamstate">StreamState</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-异常">6. 异常</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-扩展-api">7. 扩展 API</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">扩展指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">设计说明</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">参考手册</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/zh/reference.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="参考手册">参考手册</h1>
+<p><a href="../../reference/">English</a> | <a href="../">简体中文</a></p>
+<p>本页定义公开 API 契约。安装方式与最小可运行示例见<a href="../quickstart/">快速开始</a>。</p>
+<h2 id="1-公开-api">1. 公开 API</h2>
+<h3 id="流类">流类</h3>
+<pre><code class="language-java">public class SentenceStream extends BaseStream {
+    public static final String DEFAULT_STRATEGY = &quot;default&quot;;
+
+    public SentenceStream();
+    public SentenceStream(String strategy);
+    public SentenceStream(StrategyRef strategy);
+    public SentenceStream(
+            StrategyRef strategy, StreamMode mode, int hardLimit, TokenCounter tokenCounter);
+}
+</code></pre>
+<p><code>MarkdownStream</code> 签名相同，<code>DEFAULT_STRATEGY = "standard_markdown"</code>。</p>
+<p><code>BaseStream</code> 提供所有门面共享的成员：</p>
+<pre><code class="language-java">public abstract class BaseStream {
+    public StrategyRules strategy();
+    public StreamState state();
+    public StreamMode mode();
+    public int hardLimit();
+    public TokenCounter tokenCounter();     // 未注入时返回 null
+    public StreamFormat format();
+    public int bufferedChars();
+    public Double nextTimeout();            // 无时间维度时返回 null
+
+    public List&lt;String&gt; feed(String chunk);
+    public List&lt;String&gt; flush();
+    public List&lt;String&gt; flushDue();
+    public void reset();
+    public void close();
+}
+</code></pre>
+<p><code>feed()</code> 返回列表而非单个字符串：一个分块可能同时结束多个片段。</p>
+<h3 id="异步门面">异步门面</h3>
+<pre><code class="language-java">public final class AsyncStreams {
+    public static final class AsyncSentenceStream {
+        public AsyncSentenceStream(Executor executor);
+        public AsyncSentenceStream(String strategy, Executor executor);
+        public AsyncSentenceStream(
+                StrategyRef strategy, StreamMode mode, int hardLimit,
+                TokenCounter tokenCounter, Executor executor);
+
+        public CompletableFuture&lt;List&lt;String&gt;&gt; feed(String chunk);
+        public CompletableFuture&lt;List&lt;String&gt;&gt; flush();
+        public CompletableFuture&lt;List&lt;String&gt;&gt; flushDue();
+        public CompletableFuture&lt;Void&gt; reset();
+        public CompletableFuture&lt;Void&gt; close();
+        public int bufferedChars();
+    }
+
+    public static final class AsyncMarkdownStream { /* 同签名，默认 standard_markdown */ }
+}
+</code></pre>
+<p>异步是同步门面的包装：同一个引擎、同一套判定，只把调用提交到 <code>Executor</code>。</p>
+<h3 id="迭代器包装">迭代器包装</h3>
+<pre><code class="language-java">public final class Sentences {
+    public static Stream&lt;String&gt; of(Iterable&lt;String&gt; chunks);
+    public static Stream&lt;String&gt; of(Iterable&lt;String&gt; chunks, StreamFormat format);
+    public static Stream&lt;String&gt; of(
+            Iterable&lt;String&gt; chunks,
+            StreamFormat format,
+            StrategyRef strategy,
+            StreamMode mode,
+            int hardLimit,
+            TokenCounter tokenCounter);
+
+    public static BaseStream create(
+            StreamFormat format, StrategyRef strategy,
+            StreamMode mode, int hardLimit, TokenCounter tokenCounter);
+}
+</code></pre>
+<p>默认策略：</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>默认策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StreamFormat.PLAIN</code></td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>StreamFormat.MARKDOWN</code></td>
+<td><code>standard_markdown</code></td>
+</tr>
+</tbody>
+</table>
+<p>返回的 <code>Stream&lt;String&gt;</code> 惰性求值，<code>close()</code> 时关闭底层流。</p>
+<h3 id="策略解析">策略解析</h3>
+<pre><code class="language-java">public interface StrategyRef {
+    static StrategyRef named(String name);
+}
+
+public final class StrategyResolver {
+    public static StrategyRules resolve(StrategyRef strategy);
+    public static StrategyRules resolve(String name);
+}
+</code></pre>
+<ul>
+<li><code>Strategy</code> 与 <code>WindowStrategy</code> 自身实现 <code>StrategyRef</code>，因此可以直接传给流构造函数。</li>
+<li>字符串通过 <code>StrategyRef.named(name)</code> 解析为十档内置预设之一。</li>
+<li>未知名称抛出 <code>StrategyNotFoundException</code>。</li>
+<li><code>Presets.get(name)</code> 用于查询预设。</li>
+</ul>
+<h3 id="门面入口">门面入口</h3>
+<pre><code class="language-java">public final class SentiFlows {
+    public static final String VERSION = &quot;1.0.0&quot;;
+
+    public static SentenceStream sentenceStream();
+    public static SentenceStream sentenceStream(String strategy);
+    public static MarkdownStream markdownStream();
+    public static MarkdownStream markdownStream(String strategy);
+
+    public static Stream&lt;String&gt; sentences(Iterable&lt;String&gt; chunks);
+    public static Stream&lt;String&gt; sentences(Iterable&lt;String&gt; chunks, StreamFormat format);
+
+    public static BaseStream stream(
+            StreamFormat format, StrategyRef strategy, StreamMode mode, int hardLimit);
+
+    public static StreamingSplitEngine engine(StrategyRef strategy);
+    public static StreamingSplitEngine engine(StrategyRef strategy, StreamFormat format);
+    public static StreamingSplitEngine engine(
+            StrategyRef strategy, StreamFormat format, StreamMode mode, int hardLimit);
+
+    public static StrategyRules resolve(StrategyRef strategy);
+    public static StrategyRules resolve(String name);
+    public static Strategy defaultStrategy();
+    public static Strategy standardMarkdownStrategy();
+    public static Strategy ttsStrategy();
+    public static List&lt;String&gt; strategyNames();
+    public static LanguageRegistry languages();
+    public static FormatRegistry formats();
+}
+</code></pre>
+<h2 id="2-策略模型">2. 策略模型</h2>
+<h3 id="window"><code>Window</code></h3>
+<pre><code class="language-java">public record Window(
+        Integer chars, Integer tokens, Double maxWait, Double timeout, WindowMode mode) {
+
+    public static Window chars(int chars);
+    public static Window tokens(int tokens);
+    public static Window maxWait(double maxWait);
+
+    public List&lt;String&gt; dimensions();
+    public Window withMode(WindowMode mode);
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chars</code></td>
+<td><code>Integer</code></td>
+<td><code>null</code></td>
+<td>设置时为正整数</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td><code>Integer</code></td>
+<td><code>null</code></td>
+<td>设置时为正整数</td>
+</tr>
+<tr>
+<td><code>maxWait</code></td>
+<td><code>Double</code></td>
+<td><code>null</code></td>
+<td>设置时为有限正数</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>Double</code></td>
+<td><code>null</code></td>
+<td>设置时为有限正数</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>WindowMode</code></td>
+<td><code>WindowMode.ANY</code></td>
+<td>非空</td>
+</tr>
+</tbody>
+</table>
+<p>至少配置一个维度。<code>dimensions()</code> 按 <code>chars</code>、<code>tokens</code>、<code>max_wait</code>、<code>timeout</code> 的稳定顺序返回已配置维度名。</p>
+<h3 id="strategy"><code>Strategy</code></h3>
+<pre><code class="language-java">public final class Strategy implements StrategyRules {
+    public static Builder builder();
+    public static Strategy of(String name);
+    public Builder toBuilder();
+
+    public String name();
+    public Set&lt;Character&gt; firstTerminators();
+    public Set&lt;Character&gt; restTerminators();
+    public int firstMinLength();
+    public Integer restMaxLength();         // null 表示无上界
+    public Double timeout();                // null 表示禁用
+    public Set&lt;String&gt; abbreviations();
+    public boolean protectNumbers();
+    public Set&lt;Character&gt; closers();
+    public boolean stripMarkdown();
+    public boolean mergeListMarkers();
+    public boolean preserveCode();
+    public Timing timing();
+}
+</code></pre>
+<p><code>Strategy</code> 不包含 <code>window</code> 或 <code>windowCut</code>。</p>
+<h3 id="windowstrategy"><code>WindowStrategy</code></h3>
+<pre><code class="language-java">public final class WindowStrategy implements StrategyRules {
+    public static Builder builder(Window window);
+    public Builder toBuilder();
+
+    public Window window();
+    public WindowCut windowCut();
+    // 其余 getter 与 Strategy 相同的 11 项（不含 restMaxLength / timeout）
+}
+</code></pre>
+<p><code>WindowStrategy</code> 不包含 <code>restMaxLength</code> 或顶层 <code>timeout</code>。空闲时间使用 <code>Window(timeout=...)</code>。</p>
+<p><strong>标点集默认为空集</strong>：窗口策略只按阈值切分，不会因标点提前切。需要标点提前切分时，用 <code>toBuilder()</code> 显式传入 <code>firstTerminators</code> / <code>restTerminators</code>。</p>
+<p>普通 <code>Strategy</code> 的标点集则不允许为空：空集会让切分失去意义，因此构造时直接拒绝。</p>
+<h3 id="文本处理开关">文本处理开关</h3>
+<p><code>stripMarkdown</code>、<code>mergeListMarkers</code>、<code>preserveCode</code> 只在 Markdown 流（<code>MarkdownStream</code> / <code>AsyncMarkdownStream</code>）且 <code>stripMarkdown=true</code> 时生效，纯文本流忽略这三个开关。<code>mergeListMarkers</code> 与 <code>preserveCode</code> 是清理的子选项，控制去除 Markdown 语法时列表标记与代码块的处理方式。清理会去除语法字符，因此启用后文本守恒不再成立。</p>
+<h3 id="不可变派生">不可变派生</h3>
+<p>两个策略类都提供 <code>toBuilder()</code>：</p>
+<pre><code class="language-java">Strategy stricter = support.toBuilder().restMaxLength(50).build();
+WindowStrategy wider = Presets.WINDOW_CHARS.toBuilder().window(Window.chars(160)).build();
+</code></pre>
+<p><code>build()</code> 会重新校验并返回新实例，原对象不受影响。</p>
+<h2 id="3-内置策略">3. 内置策略</h2>
+<h3 id="常规策略">常规策略</h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>首句标点</th>
+<th>后续标点</th>
+<th><code>firstMinLength</code></th>
+<th><code>restMaxLength</code></th>
+<th><code>timeout</code></th>
+<th><code>timing</code></th>
+<th>文本处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>中英六类标点</td>
+<td>中英六类标点</td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>六类 + 多语言句末</td>
+<td>六类 + 多语言句末</td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>standard_markdown</code></td>
+<td>同 <code>standard</code></td>
+<td>同 <code>standard</code></td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>剥离强调、合并列表、缩写豁免</td>
+</tr>
+<tr>
+<td><code>first_fast</code></td>
+<td>六类标点</td>
+<td><code>。？！.!?</code></td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>first_fast_capped</code></td>
+<td>六类标点</td>
+<td><code>。？！.!?</code></td>
+<td>4</td>
+<td>30</td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td>六类标点</td>
+<td><code>。？！.!?</code></td>
+<td>4</td>
+<td>30</td>
+<td>0.5</td>
+<td><code>eager</code></td>
+<td>剥离强调、不保留代码块</td>
+</tr>
+</tbody>
+</table>
+<p>六类默认标点为 <code>，</code> <code>。</code> <code>？</code> <code>！</code> <code>：</code> <code>；</code> 和 <code>,</code> <code>.</code> <code>?</code> <code>!</code> <code>:</code> <code>;</code>。</p>
+<p><code>MULTILINGUAL_TERMINATORS</code> 为 <code>｡؟۔।॥።։។။།</code>，仅 <code>standard</code> 家族加入。</p>
+<h3 id="窗口策略">窗口策略</h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>Window</th>
+<th><code>windowCut</code></th>
+<th><code>timing</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window_chars</code></td>
+<td><code>Window(chars=30)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_tokens</code></td>
+<td><code>Window(tokens=20)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_time</code></td>
+<td><code>Window(maxWait=0.1)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_hybrid</code></td>
+<td><code>Window(chars=30, tokens=20, maxWait=1.0, mode=ANY)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+</tbody>
+</table>
+<p>四档窗口预设<strong>都不带标点</strong>，只有阈值触发切分。需要标点提前切分时，用 <code>toBuilder()</code> 显式传入。</p>
+<h3 id="共用默认值">共用默认值</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protectNumbers</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>closers</code></td>
+<td><code>”’）》」』】</code> 与 <code>"')]}</code></td>
+</tr>
+<tr>
+<td><code>abbreviations</code></td>
+<td>空集</td>
+</tr>
+<tr>
+<td><code>stripMarkdown</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>mergeListMarkers</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>preserveCode</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td><code>Timing.CONFIRMED</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-切点选择">4. 切点选择</h2>
+<h3 id="direct"><code>direct</code></h3>
+<p>直接输出 <code>buffer[0:limit]</code>，不搜索标点、空白或受保护原子文本。</p>
+<p>实现上是 <code>Math.max(1, limit)</code>，即至少切 1 个字符，避免零长度片段导致死循环。</p>
+<p>适合确定性上界和处理成本优先于语义完整性的场景。</p>
+<h3 id="nearest"><code>nearest</code></h3>
+<p>在 <code>buffer[0:limit]</code> 内按以下顺序选择切点：</p>
+<ol>
+<li>最近标点及右收尾符。</li>
+<li>当限制点落在单词或数字内部时，退到空白或 token 边界。</li>
+<li>在限制点硬切。</li>
+</ol>
+<p>对于数字、URL 和版本号，<code>nearest</code> 最多将阈值放宽两次，每次 25%，且不超过 <code>hardLimit</code>。</p>
+<p>没有标点集时，<code>nearest</code> 退化为空白边界，再退化为硬切。</p>
+<p>常规 <code>Strategy.restMaxLength</code> 固定使用 <code>nearest</code> 语义。</p>
+<h2 id="5-枚举">5. 枚举</h2>
+<h3 id="timing"><code>Timing</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>线值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIRMED</code></td>
+<td><code>confirmed</code></td>
+<td>必要时结合后续上下文确认边界</td>
+</tr>
+<tr>
+<td><code>EAGER</code></td>
+<td><code>eager</code></td>
+<td>句末标点出现后立即尝试输出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowcut"><code>WindowCut</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>线值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIRECT</code></td>
+<td><code>direct</code></td>
+<td>按计算下标直接切</td>
+</tr>
+<tr>
+<td><code>NEAREST</code></td>
+<td><code>nearest</code></td>
+<td>优先选择附近语义边界</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowmode"><code>WindowMode</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>线值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANY</code></td>
+<td><code>any</code></td>
+<td>任一已配置维度满足即触发</td>
+</tr>
+<tr>
+<td><code>ALL</code></td>
+<td><code>all</code></td>
+<td>所有已配置维度均满足才触发</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streamformat"><code>StreamFormat</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>线值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLAIN</code></td>
+<td><code>plain</code></td>
+<td>纯文本，无原子块保护</td>
+</tr>
+<tr>
+<td><code>MARKDOWN</code></td>
+<td><code>markdown</code></td>
+<td>保护围栏与行内代码</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streammode"><code>StreamMode</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>线值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SENTENCE</code></td>
+<td><code>sentence</code></td>
+<td>按句子片段输出</td>
+</tr>
+<tr>
+<td><code>BLOCK</code></td>
+<td><code>block</code></td>
+<td>按块输出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streamstate"><code>StreamState</code></h3>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EMPTY</code></td>
+<td>无缓冲</td>
+</tr>
+<tr>
+<td><code>BUFFERING</code></td>
+<td>正在缓冲</td>
+</tr>
+<tr>
+<td><code>CLOSED</code></td>
+<td>已永久关闭</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>需要 <code>reset()</code> 或 <code>close()</code> 恢复</td>
+</tr>
+</tbody>
+</table>
+<p>所有枚举都提供 <code>value()</code> 与 <code>fromValue(String)</code>，后者拒绝未知拼写。</p>
+<h2 id="6-异常">6. 异常</h2>
+<pre><code class="language-text">SentiFlowException (RuntimeException)
+├── StrategyNotFoundException
+├── InvalidStrategyException
+├── InvalidWindowException
+├── LanguageNotFoundException
+├── InvalidLanguageException
+├── FormatNotFoundException
+├── StreamClosedException
+├── StreamErrorStateException
+└── EngineNotImplementedException
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>异常</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrategyNotFoundException</code></td>
+<td>未知内置策略名</td>
+</tr>
+<tr>
+<td><code>InvalidStrategyException</code></td>
+<td>策略字段非法</td>
+</tr>
+<tr>
+<td><code>InvalidWindowException</code></td>
+<td>窗口字段非法</td>
+</tr>
+<tr>
+<td><code>LanguageNotFoundException</code></td>
+<td>未知语言编码</td>
+</tr>
+<tr>
+<td><code>InvalidLanguageException</code></td>
+<td>语言配置非法或重复</td>
+</tr>
+<tr>
+<td><code>FormatNotFoundException</code></td>
+<td>格式没有对应解析器工厂</td>
+</tr>
+<tr>
+<td><code>StreamClosedException</code></td>
+<td>关闭后继续操作</td>
+</tr>
+<tr>
+<td><code>StreamErrorStateException</code></td>
+<td>错误态继续操作</td>
+</tr>
+<tr>
+<td><code>EngineNotImplementedException</code></td>
+<td>自定义引擎集成中的可选操作不可用；内置引擎已实现全部公开操作</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td><code>feed()</code> 收到 <code>null</code>、<code>hardLimit</code> 非正、注册表键为空或重复</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-扩展-api">7. 扩展 API</h2>
+<pre><code class="language-java">public record LanguageProfile(
+        String code,
+        Set&lt;Character&gt; terminators,
+        Set&lt;Character&gt; sentenceFinal,
+        Set&lt;Character&gt; closers,
+        Set&lt;String&gt; abbreviations) { }
+
+public final class LanguageRegistry {
+    public void register(LanguageProfile profile);
+    public LanguageProfile get(String code);
+    public LanguageProfile combine(String... codes);
+    public List&lt;String&gt; codes();
+}
+
+public interface FormatParser {
+    boolean atomic();
+    void feed(String text);
+    void flush();
+    void reset();
+    default void compact(int consumed) { }
+    default List&lt;Span&gt; protectedSpans() { return List.of(); }
+}
+
+public final class FormatRegistry {
+    public void register(StreamFormat format, Supplier&lt;FormatParser&gt; factory);
+    public void register(String format, Supplier&lt;FormatParser&gt; factory);
+    public FormatParser create(StreamFormat format);
+    public FormatParser create(String format);
+    public List&lt;String&gt; keys();
+}
+
+public record Span(int start, int end) {
+    public boolean containsInterior(int position);
+    public boolean contains(int position);
+    public int length();
+}
+</code></pre>
+<p>示例与扩展边界见<a href="../extending/">扩展指南</a>。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../guides/" class="btn btn-neutral float-left" title="使用指南"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../extending/" class="btn btn-neutral float-right" title="扩展指南">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../guides/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../extending/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

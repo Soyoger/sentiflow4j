@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/zh/quickstart/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>快速开始 - SentiFlow4J</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5feb\u901f\u5f00\u59cb";
+        var mkdocs_page_input_path = "zh/quickstart.md";
+        var mkdocs_page_url = "/sentiflow4j/zh/quickstart/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">首页</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">快速开始</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#安装">安装</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#选择流类型">选择流类型</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#同步纯文本">同步纯文本</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#markdown">Markdown</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#异步流">异步流</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#包装-iterable">包装 Iterable</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#接入真实大模型">接入真实大模型</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#选择策略">选择策略</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#自定义策略">自定义策略</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#下一步">下一步</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">使用指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">参考手册</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">扩展指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">设计说明</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">快速开始</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/zh/quickstart.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="快速开始">快速开始</h1>
+<p><a href="../../quickstart/">English</a> | <a href="../">简体中文</a></p>
+<h2 id="安装">安装</h2>
+<p>要求 Java 21 或更高版本，运行时零依赖。</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.github.soyoger&lt;/groupId&gt;
+    &lt;artifactId&gt;sentiflow4j&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>从源码构建：</p>
+<pre><code class="language-bash">git clone https://github.com/Soyoger/sentiflow4j.git
+cd sentiflow4j
+mvn package
+</code></pre>
+<p>产物在 <code>target/sentiflow4j-1.0.0.jar</code>。运行示例：</p>
+<pre><code class="language-bash">mvn compile exec:java
+</code></pre>
+<h2 id="选择流类型">选择流类型</h2>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>同步</th>
+<th>异步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯文本</td>
+<td><code>SentenceStream</code></td>
+<td><code>AsyncStreams.AsyncSentenceStream</code></td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td><code>MarkdownStream</code></td>
+<td><code>AsyncStreams.AsyncMarkdownStream</code></td>
+</tr>
+<tr>
+<td><code>Iterable&lt;String&gt;</code> 包装</td>
+<td><code>Sentences.of()</code> / <code>SentiFlows.sentences()</code></td>
+<td>用异步流逐 token <code>feed()</code></td>
+</tr>
+</tbody>
+</table>
+<p>输入输出不需要事先判断语种。<code>default</code> 预设同时认中英文标点。</p>
+<h2 id="同步纯文本">同步纯文本</h2>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+import java.util.List;
+
+SentenceStream stream = new SentenceStream(&quot;default&quot;);
+
+for (String token : List.of(&quot;今天&quot;, &quot;天气&quot;, &quot;很好&quot;, &quot;，&quot;, &quot;我们&quot;, &quot;出去&quot;, &quot;走&quot;, &quot;走吧&quot;, &quot;。&quot;)) {
+    for (String sentence : stream.feed(token)) {
+        System.out.println(sentence);
+    }
+}
+
+for (String tail : stream.flush()) {
+    System.out.println(tail);   // 末尾没有标点的残句
+}
+</code></pre>
+<p><code>feed()</code> 返回的是<strong>列表</strong>：一个 token 可能同时结束多个句子。输入结束时必须调用 <code>flush()</code>，否则最后一段留在缓冲区里。</p>
+<h2 id="markdown">Markdown</h2>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.MarkdownStream;
+
+MarkdownStream md = new MarkdownStream();   // 默认 standard_markdown，句子模式
+
+md.feed(&quot;```java\nint a = 1;\n&quot;);   // [] —— 围栏还没闭合
+md.feed(&quot;```\nDone.\n&quot;);            // [&quot;```java\nint a = 1;\n```\nDone.&quot;]
+md.flush();                         // [&quot;\n&quot;]
+</code></pre>
+<p>Markdown 流不会切在围栏代码、行内代码或 HTML 块内部。语法标记在输出时清理；<code>standard_markdown</code> 会合并列表标记，<code>tts</code> 预设会进一步丢掉代码块。</p>
+<p>要保留原样代码，用 <code>standard_markdown</code> 或自定义策略的 <code>preserveCode(true)</code>。</p>
+<h2 id="异步流">异步流</h2>
+<p>异步门面把工作交给 <code>Executor</code>，调用方式与同步版一致。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.AsyncStreams;
+
+import java.util.concurrent.Executors;
+
+var executor = Executors.newVirtualThreadPerTaskExecutor();
+var stream = new AsyncStreams.AsyncSentenceStream(&quot;tts&quot;, executor);
+
+for (String token : tokens) {
+    stream.feed(token).thenAccept(segments -&gt; segments.forEach(this::speak));
+}
+stream.flush().thenAccept(segments -&gt; segments.forEach(this::speak));
+</code></pre>
+<p>异步与同步共用同一个引擎，切分结果完全相同；差异只在调用约定。用完后调用 <code>close()</code>。</p>
+<h2 id="包装-iterable">包装 Iterable</h2>
+<p>已有 token 集合时，用 <code>Sentences</code> 或门面 <code>SentiFlows</code> 直接得到 <code>Stream&lt;String&gt;</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.Sentences;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+List&lt;String&gt; chunks = List.of(&quot;第一句。&quot;, &quot;第二句！&quot;);
+
+String text = Sentences.of(chunks).collect(Collectors.joining());
+</code></pre>
+<p>返回一个惰性 <code>Stream&lt;String&gt;</code>，关闭时自动释放底层流。Markdown 输入：</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamFormat;
+
+String plain = Sentences.of(chunks, StreamFormat.MARKDOWN)
+        .collect(Collectors.joining());
+</code></pre>
+<h2 id="接入真实大模型">接入真实大模型</h2>
+<p>SentiFlow4J 不依赖任何大模型 SDK。把模型返回的每个文本 delta 喂给 <code>feed()</code> 即可，来源可以是任意流式客户端。</p>
+<pre><code class="language-java">SentenceStream stream = new SentenceStream(&quot;first_fast&quot;);
+
+for (String delta : llmClient.stream(prompt)) {      // 伪代码：任意 token 来源
+    for (String sentence : stream.feed(delta)) {
+        tts.speak(sentence);                        // 直接播完整句
+    }
+}
+for (String tail : stream.flush()) {
+    tts.speak(tail);
+}
+</code></pre>
+<p>模型 SDK 只负责产出字符串片段，切分和缓冲完全由 SentiFlow4J 处理。</p>
+<h2 id="选择策略">选择策略</h2>
+<p>内置 10 档预设：6 档常规策略 + 4 档窗口策略。</p>
+<pre><code class="language-java">new SentenceStream(&quot;default&quot;);
+new SentenceStream(&quot;standard&quot;);
+new MarkdownStream(&quot;standard_markdown&quot;);
+new SentenceStream(&quot;first_fast&quot;);
+new SentenceStream(&quot;first_fast_capped&quot;);
+new SentenceStream(&quot;tts&quot;);
+
+new SentenceStream(&quot;window_chars&quot;);
+new SentenceStream(&quot;window_tokens&quot;);   // 需要自定义 token counter
+new SentenceStream(&quot;window_time&quot;);
+new SentenceStream(&quot;window_hybrid&quot;);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>通用标点切分</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>多语言句末标点</td>
+</tr>
+<tr>
+<td><code>standard_markdown</code></td>
+<td>Markdown 渲染</td>
+</tr>
+<tr>
+<td><code>first_fast</code></td>
+<td>首句延迟优先</td>
+</tr>
+<tr>
+<td><code>first_fast_capped</code></td>
+<td>首句快，后续长度有界</td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td>语音合成</td>
+</tr>
+<tr>
+<td><code>window_chars</code></td>
+<td>字符上界（30 字符）</td>
+</tr>
+<tr>
+<td><code>window_tokens</code></td>
+<td>token 上界（20 token）</td>
+</tr>
+<tr>
+<td><code>window_time</code></td>
+<td>缓冲累计时间上界（100 ms）</td>
+</tr>
+<tr>
+<td><code>window_hybrid</code></td>
+<td>字符 / token / 时间组合上界</td>
+</tr>
+</tbody>
+</table>
+<p>窗口策略<strong>不带标点终止符</strong>：它只看阈值，不看标点。需要标点也参与切分时，显式传入 <code>restTerminators(...)</code>。</p>
+<p>准确默认值见<a href="../reference/#3-内置策略">参考手册 → 内置策略</a>。</p>
+<h2 id="自定义策略">自定义策略</h2>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+import java.util.Set;
+
+Strategy support = Strategy.builder()
+        .name(&quot;support&quot;)
+        .firstTerminators(Set.of('，', '。', '？', '！', ',', '.', '?', '!'))
+        .restTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .firstMinLength(4)
+        .restMaxLength(80)
+        .timeout(0.8)
+        .abbreviations(Set.of(&quot;e.g&quot;, &quot;etc&quot;))
+        .build();
+
+SentenceStream stream = new SentenceStream(support);
+</code></pre>
+<p><code>Strategy</code> 不可变。用 <code>toBuilder()</code> 从已有策略派生副本，不会改动原对象。</p>
+<p>窗口策略、语言包和格式解析器扩展见<a href="../extending/">扩展指南</a>。</p>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li><a href="../guides/">使用指南</a>：流式模式、Markdown、时间、生命周期和生产接入。</li>
+<li><a href="../reference/">参考手册</a>：公开 API、策略、窗口、枚举和异常。</li>
+<li><a href="../extending/">扩展指南</a>：自定义与扩展点。</li>
+<li><a href="../design/">设计说明</a>：架构和决策记录。</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="首页"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../guides/" class="btn btn-neutral float-right" title="使用指南">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../guides/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

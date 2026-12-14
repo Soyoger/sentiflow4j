@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/design/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/design/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/design/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/extending/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/extending/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/extending/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/guides/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/guides/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/guides/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/reference/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/reference/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/reference/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/design/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/design/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/design/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/extending/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/extending/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/extending/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/guides/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/guides/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/guides/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/quickstart/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://soyoger.github.io/sentiflow4j/zh/reference/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://soyoger.github.io/sentiflow4j/zh/reference/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://soyoger.github.io/sentiflow4j/reference/"/>
+    </url>
+</urlset>

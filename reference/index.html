@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/reference/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Reference - SentiFlow4J</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Reference";
+        var mkdocs_page_input_path = "en/reference.md";
+        var mkdocs_page_url = "/sentiflow4j/reference/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">Guides</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-public-api">1. Public API</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#stream-classes">Stream classes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#async-facade">Async facade</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#iterable-wrapper">Iterable wrapper</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#strategy-resolution">Strategy resolution</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#facade-entry-points">Facade entry points</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-strategy-model">2. Strategy model</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#window">Window</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#strategy">Strategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowstrategy">WindowStrategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#text-processing-switches">Text-processing switches</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#immutable-derivation">Immutable derivation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-built-in-strategies">3. Built-in strategies</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#regular-strategies">Regular strategies</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#window-strategies">Window strategies</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shared-defaults">Shared defaults</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-cut-selection">4. Cut selection</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#direct">direct</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nearest">nearest</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-enums">5. Enums</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#timing">Timing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowcut">WindowCut</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowmode">WindowMode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streamformat">StreamFormat</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streammode">StreamMode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#streamstate">StreamState</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-errors">6. Errors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-extension-api">7. Extension API</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">Extending</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">Design</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Reference</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/en/reference.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="reference">Reference</h1>
+<p><a href="./">English</a> | <a href="../zh/reference/">简体中文</a></p>
+<p>This page defines the public API contract. For install and a runnable example, see <a href="../quickstart/">Quickstart</a>.</p>
+<h2 id="1-public-api">1. Public API</h2>
+<h3 id="stream-classes">Stream classes</h3>
+<pre><code class="language-java">public class SentenceStream extends BaseStream {
+    public static final String DEFAULT_STRATEGY = &quot;default&quot;;
+
+    public SentenceStream();
+    public SentenceStream(String strategy);
+    public SentenceStream(StrategyRef strategy);
+    public SentenceStream(
+            StrategyRef strategy, StreamMode mode, int hardLimit, TokenCounter tokenCounter);
+}
+</code></pre>
+<p><code>MarkdownStream</code> shares the signatures with <code>DEFAULT_STRATEGY = "standard_markdown"</code>.</p>
+<p><code>BaseStream</code> carries members shared by all facades:</p>
+<pre><code class="language-java">public abstract class BaseStream {
+    public StrategyRules strategy();
+    public StreamState state();
+    public StreamMode mode();
+    public int hardLimit();
+    public TokenCounter tokenCounter();     // null when not injected
+    public StreamFormat format();
+    public int bufferedChars();
+    public Double nextTimeout();            // null when no time dimension
+
+    public List&lt;String&gt; feed(String chunk);
+    public List&lt;String&gt; flush();
+    public List&lt;String&gt; flushDue();
+    public void reset();
+    public void close();
+}
+</code></pre>
+<p><code>feed()</code> returns a list rather than a single string because one chunk may complete several segments.</p>
+<h3 id="async-facade">Async facade</h3>
+<pre><code class="language-java">public final class AsyncStreams {
+    public static final class AsyncSentenceStream {
+        public AsyncSentenceStream(Executor executor);
+        public AsyncSentenceStream(String strategy, Executor executor);
+        public AsyncSentenceStream(
+                StrategyRef strategy, StreamMode mode, int hardLimit,
+                TokenCounter tokenCounter, Executor executor);
+
+        public CompletableFuture&lt;List&lt;String&gt;&gt; feed(String chunk);
+        public CompletableFuture&lt;List&lt;String&gt;&gt; flush();
+        public CompletableFuture&lt;List&lt;String&gt;&gt; flushDue();
+        public CompletableFuture&lt;Void&gt; reset();
+        public CompletableFuture&lt;Void&gt; close();
+        public int bufferedChars();
+    }
+
+    public static final class AsyncMarkdownStream { /* same, defaults to standard_markdown */ }
+}
+</code></pre>
+<p>Async wraps the sync facade: one engine, one set of decisions, only the call is dispatched to an <code>Executor</code>.</p>
+<h3 id="iterable-wrapper">Iterable wrapper</h3>
+<pre><code class="language-java">public final class Sentences {
+    public static Stream&lt;String&gt; of(Iterable&lt;String&gt; chunks);
+    public static Stream&lt;String&gt; of(Iterable&lt;String&gt; chunks, StreamFormat format);
+    public static Stream&lt;String&gt; of(
+            Iterable&lt;String&gt; chunks,
+            StreamFormat format,
+            StrategyRef strategy,
+            StreamMode mode,
+            int hardLimit,
+            TokenCounter tokenCounter);
+
+    public static BaseStream create(
+            StreamFormat format, StrategyRef strategy,
+            StreamMode mode, int hardLimit, TokenCounter tokenCounter);
+}
+</code></pre>
+<p>Default strategies:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Default strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StreamFormat.PLAIN</code></td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>StreamFormat.MARKDOWN</code></td>
+<td><code>standard_markdown</code></td>
+</tr>
+</tbody>
+</table>
+<p>The returned <code>Stream&lt;String&gt;</code> is lazy and closes the underlying stream on <code>close()</code>.</p>
+<h3 id="strategy-resolution">Strategy resolution</h3>
+<pre><code class="language-java">public interface StrategyRef {
+    static StrategyRef named(String name);
+}
+
+public final class StrategyResolver {
+    public static StrategyRules resolve(StrategyRef strategy);
+    public static StrategyRules resolve(String name);
+}
+</code></pre>
+<ul>
+<li><code>Strategy</code> and <code>WindowStrategy</code> implement <code>StrategyRef</code>, so they can be passed directly to stream constructors.</li>
+<li>Strings resolve to one of the ten built-in presets via <code>StrategyRef.named(name)</code>.</li>
+<li>Unknown names throw <code>StrategyNotFoundException</code>.</li>
+<li><code>Presets.get(name)</code> looks up a preset.</li>
+</ul>
+<h3 id="facade-entry-points">Facade entry points</h3>
+<pre><code class="language-java">public final class SentiFlows {
+    public static final String VERSION = &quot;1.0.0&quot;;
+
+    public static SentenceStream sentenceStream();
+    public static SentenceStream sentenceStream(String strategy);
+    public static MarkdownStream markdownStream();
+    public static MarkdownStream markdownStream(String strategy);
+
+    public static Stream&lt;String&gt; sentences(Iterable&lt;String&gt; chunks);
+    public static Stream&lt;String&gt; sentences(Iterable&lt;String&gt; chunks, StreamFormat format);
+
+    public static BaseStream stream(
+            StreamFormat format, StrategyRef strategy, StreamMode mode, int hardLimit);
+
+    public static StreamingSplitEngine engine(StrategyRef strategy);
+    public static StreamingSplitEngine engine(StrategyRef strategy, StreamFormat format);
+    public static StreamingSplitEngine engine(
+            StrategyRef strategy, StreamFormat format, StreamMode mode, int hardLimit);
+
+    public static StrategyRules resolve(StrategyRef strategy);
+    public static StrategyRules resolve(String name);
+    public static Strategy defaultStrategy();
+    public static Strategy standardMarkdownStrategy();
+    public static Strategy ttsStrategy();
+    public static List&lt;String&gt; strategyNames();
+    public static LanguageRegistry languages();
+    public static FormatRegistry formats();
+}
+</code></pre>
+<h2 id="2-strategy-model">2. Strategy model</h2>
+<h3 id="window"><code>Window</code></h3>
+<pre><code class="language-java">public record Window(
+        Integer chars, Integer tokens, Double maxWait, Double timeout, WindowMode mode) {
+
+    public static Window chars(int chars);
+    public static Window tokens(int tokens);
+    public static Window maxWait(double maxWait);
+
+    public List&lt;String&gt; dimensions();
+    public Window withMode(WindowMode mode);
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chars</code></td>
+<td><code>Integer</code></td>
+<td><code>null</code></td>
+<td>Positive when set</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td><code>Integer</code></td>
+<td><code>null</code></td>
+<td>Positive when set</td>
+</tr>
+<tr>
+<td><code>maxWait</code></td>
+<td><code>Double</code></td>
+<td><code>null</code></td>
+<td>Finite positive when set</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>Double</code></td>
+<td><code>null</code></td>
+<td>Finite positive when set</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>WindowMode</code></td>
+<td><code>WindowMode.ANY</code></td>
+<td>Non-null</td>
+</tr>
+</tbody>
+</table>
+<p>At least one dimension must be configured. <code>dimensions()</code> returns configured names in the stable order <code>chars</code>, <code>tokens</code>, <code>max_wait</code>, <code>timeout</code>.</p>
+<h3 id="strategy"><code>Strategy</code></h3>
+<pre><code class="language-java">public final class Strategy implements StrategyRules {
+    public static Builder builder();
+    public static Strategy of(String name);
+    public Builder toBuilder();
+
+    public String name();
+    public Set&lt;Character&gt; firstTerminators();
+    public Set&lt;Character&gt; restTerminators();
+    public int firstMinLength();
+    public Integer restMaxLength();         // null means no cap
+    public Double timeout();                // null means disabled
+    public Set&lt;String&gt; abbreviations();
+    public boolean protectNumbers();
+    public Set&lt;Character&gt; closers();
+    public boolean stripMarkdown();
+    public boolean mergeListMarkers();
+    public boolean preserveCode();
+    public Timing timing();
+}
+</code></pre>
+<p><code>Strategy</code> has no <code>window</code> or <code>windowCut</code>.</p>
+<h3 id="windowstrategy"><code>WindowStrategy</code></h3>
+<pre><code class="language-java">public final class WindowStrategy implements StrategyRules {
+    public static Builder builder(Window window);
+    public Builder toBuilder();
+
+    public Window window();
+    public WindowCut windowCut();
+    // plus the 11 getters shared with Strategy (no restMaxLength / timeout)
+}
+</code></pre>
+<p><code>WindowStrategy</code> has no <code>restMaxLength</code> and no top-level <code>timeout</code>. Idle timing uses <code>Window(timeout=...)</code>.</p>
+<p><strong>Terminator sets default to empty</strong>: window strategies cut only on thresholds and never early-cut on punctuation. Opt back in through <code>toBuilder()</code> with explicit <code>firstTerminators</code> / <code>restTerminators</code>.</p>
+<p>Regular <code>Strategy</code> rejects empty terminator sets, because an empty set would make punctuation segmentation meaningless.</p>
+<h3 id="text-processing-switches">Text-processing switches</h3>
+<p><code>stripMarkdown</code>, <code>mergeListMarkers</code>, and <code>preserveCode</code> only take effect on Markdown streams (<code>MarkdownStream</code> / <code>AsyncMarkdownStream</code>) when <code>stripMarkdown=true</code>. Plain-text streams ignore all three. <code>mergeListMarkers</code> and <code>preserveCode</code> are sub-options of cleaning that control list markers and code blocks. Cleaning removes syntax characters, so text conservation no longer holds once enabled.</p>
+<h3 id="immutable-derivation">Immutable derivation</h3>
+<p>Both strategy classes expose <code>toBuilder()</code>:</p>
+<pre><code class="language-java">Strategy stricter = support.toBuilder().restMaxLength(50).build();
+WindowStrategy wider = Presets.WINDOW_CHARS.toBuilder().window(Window.chars(160)).build();
+</code></pre>
+<p><code>build()</code> re-validates and returns a new instance; the original is untouched.</p>
+<h2 id="3-built-in-strategies">3. Built-in strategies</h2>
+<h3 id="regular-strategies">Regular strategies</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>First terminators</th>
+<th>Rest terminators</th>
+<th><code>firstMinLength</code></th>
+<th><code>restMaxLength</code></th>
+<th><code>timeout</code></th>
+<th><code>timing</code></th>
+<th>Text processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>six CN/EN marks</td>
+<td>six CN/EN marks</td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>six + multilingual final</td>
+<td>six + multilingual final</td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>standard_markdown</code></td>
+<td>same as <code>standard</code></td>
+<td>same as <code>standard</code></td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>strip emphasis, merge list markers, abbreviation guard</td>
+</tr>
+<tr>
+<td><code>first_fast</code></td>
+<td>six CN/EN marks</td>
+<td><code>。？！.!?</code></td>
+<td>0</td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>first_fast_capped</code></td>
+<td>six CN/EN marks</td>
+<td><code>。？！.!?</code></td>
+<td>4</td>
+<td>30</td>
+<td><code>null</code></td>
+<td><code>confirmed</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td>six CN/EN marks</td>
+<td><code>。？！.!?</code></td>
+<td>4</td>
+<td>30</td>
+<td>0.5</td>
+<td><code>eager</code></td>
+<td>strip emphasis, drop code blocks</td>
+</tr>
+</tbody>
+</table>
+<p>The six default marks are <code>，</code> <code>。</code> <code>？</code> <code>！</code> <code>：</code> <code>；</code> and <code>,</code> <code>.</code> <code>?</code> <code>!</code> <code>:</code> <code>;</code>.</p>
+<p><code>MULTILINGUAL_TERMINATORS</code> is <code>｡؟۔।॥።։។။།</code>, added only by the <code>standard</code> family.</p>
+<h3 id="window-strategies">Window strategies</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Window</th>
+<th><code>windowCut</code></th>
+<th><code>timing</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window_chars</code></td>
+<td><code>Window(chars=30)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_tokens</code></td>
+<td><code>Window(tokens=20)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_time</code></td>
+<td><code>Window(maxWait=0.1)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>window_hybrid</code></td>
+<td><code>Window(chars=30, tokens=20, maxWait=1.0, mode=ANY)</code></td>
+<td><code>direct</code></td>
+<td><code>confirmed</code></td>
+</tr>
+</tbody>
+</table>
+<p>All four window presets carry <strong>no terminators</strong>; only thresholds cut. Opt back in with <code>toBuilder()</code>.</p>
+<h3 id="shared-defaults">Shared defaults</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protectNumbers</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>closers</code></td>
+<td><code>”’）》」』】</code> and <code>"')]}</code></td>
+</tr>
+<tr>
+<td><code>abbreviations</code></td>
+<td>empty set</td>
+</tr>
+<tr>
+<td><code>stripMarkdown</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>mergeListMarkers</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>preserveCode</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td><code>Timing.CONFIRMED</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-cut-selection">4. Cut selection</h2>
+<h3 id="direct"><code>direct</code></h3>
+<p>Emits <code>buffer[0:limit]</code> without searching for punctuation, whitespace, or protected spans.</p>
+<p>The implementation uses <code>Math.max(1, limit)</code>, so at least one character is cut and zero-length segments cannot loop forever.</p>
+<p>Suits deterministic bounds where cost matters more than semantic integrity.</p>
+<h3 id="nearest"><code>nearest</code></h3>
+<p>Within <code>buffer[0:limit]</code>, picks a cut point in this order:</p>
+<ol>
+<li>Nearest punctuation plus trailing closers.</li>
+<li>When the limit lands inside a word or number, step back to a whitespace or token boundary.</li>
+<li>Hard cut at the limit.</li>
+</ol>
+<p>For numbers, URLs, and version strings, <code>nearest</code> may widen the threshold at most twice, 25% each time, never past <code>hardLimit</code>.</p>
+<p>Without a terminator set, <code>nearest</code> degrades to whitespace boundaries, then to a hard cut.</p>
+<p>Regular <code>Strategy.restMaxLength</code> always uses <code>nearest</code> semantics.</p>
+<h2 id="5-enums">5. Enums</h2>
+<h3 id="timing"><code>Timing</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Wire value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIRMED</code></td>
+<td><code>confirmed</code></td>
+<td>Confirm a boundary with following context when needed</td>
+</tr>
+<tr>
+<td><code>EAGER</code></td>
+<td><code>eager</code></td>
+<td>Try to emit as soon as sentence-final punctuation appears</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowcut"><code>WindowCut</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Wire value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIRECT</code></td>
+<td><code>direct</code></td>
+<td>Cut at the computed offset</td>
+</tr>
+<tr>
+<td><code>NEAREST</code></td>
+<td><code>nearest</code></td>
+<td>Prefer a nearby semantic boundary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowmode"><code>WindowMode</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Wire value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANY</code></td>
+<td><code>any</code></td>
+<td>Fire when any configured dimension is satisfied</td>
+</tr>
+<tr>
+<td><code>ALL</code></td>
+<td><code>all</code></td>
+<td>Fire only when every configured dimension is satisfied</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streamformat"><code>StreamFormat</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Wire value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLAIN</code></td>
+<td><code>plain</code></td>
+<td>Plain text, no atomic protection</td>
+</tr>
+<tr>
+<td><code>MARKDOWN</code></td>
+<td><code>markdown</code></td>
+<td>Protect fences and inline code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streammode"><code>StreamMode</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Wire value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SENTENCE</code></td>
+<td><code>sentence</code></td>
+<td>Emit sentence-sized segments</td>
+</tr>
+<tr>
+<td><code>BLOCK</code></td>
+<td><code>block</code></td>
+<td>Emit blocks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streamstate"><code>StreamState</code></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EMPTY</code></td>
+<td>No buffer</td>
+</tr>
+<tr>
+<td><code>BUFFERING</code></td>
+<td>Buffering</td>
+</tr>
+<tr>
+<td><code>CLOSED</code></td>
+<td>Permanently closed</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>Needs <code>reset()</code> or <code>close()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every enum offers <code>value()</code> and <code>fromValue(String)</code>; the latter rejects unknown spellings.</p>
+<h2 id="6-errors">6. Errors</h2>
+<pre><code class="language-text">SentiFlowException (RuntimeException)
+├── StrategyNotFoundException
+├── InvalidStrategyException
+├── InvalidWindowException
+├── LanguageNotFoundException
+├── InvalidLanguageException
+├── FormatNotFoundException
+├── StreamClosedException
+├── StreamErrorStateException
+└── EngineNotImplementedException
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrategyNotFoundException</code></td>
+<td>Unknown built-in strategy name</td>
+</tr>
+<tr>
+<td><code>InvalidStrategyException</code></td>
+<td>Invalid strategy field</td>
+</tr>
+<tr>
+<td><code>InvalidWindowException</code></td>
+<td>Invalid window field</td>
+</tr>
+<tr>
+<td><code>LanguageNotFoundException</code></td>
+<td>Unknown language code</td>
+</tr>
+<tr>
+<td><code>InvalidLanguageException</code></td>
+<td>Invalid or duplicate language</td>
+</tr>
+<tr>
+<td><code>FormatNotFoundException</code></td>
+<td>No parser factory for the format</td>
+</tr>
+<tr>
+<td><code>StreamClosedException</code></td>
+<td>Operation after close</td>
+</tr>
+<tr>
+<td><code>StreamErrorStateException</code></td>
+<td>Operation in error state</td>
+</tr>
+<tr>
+<td><code>EngineNotImplementedException</code></td>
+<td>Optional operation unavailable in a custom engine; the built-in engine implements every public operation</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td><code>feed()</code> got <code>null</code>, <code>hardLimit</code> not positive, or an empty/duplicate registry key</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-extension-api">7. Extension API</h2>
+<pre><code class="language-java">public record LanguageProfile(
+        String code,
+        Set&lt;Character&gt; terminators,
+        Set&lt;Character&gt; sentenceFinal,
+        Set&lt;Character&gt; closers,
+        Set&lt;String&gt; abbreviations) { }
+
+public final class LanguageRegistry {
+    public void register(LanguageProfile profile);
+    public LanguageProfile get(String code);
+    public LanguageProfile combine(String... codes);
+    public List&lt;String&gt; codes();
+}
+
+public interface FormatParser {
+    boolean atomic();
+    void feed(String text);
+    void flush();
+    void reset();
+    default void compact(int consumed) { }
+    default List&lt;Span&gt; protectedSpans() { return List.of(); }
+}
+
+public final class FormatRegistry {
+    public void register(StreamFormat format, Supplier&lt;FormatParser&gt; factory);
+    public void register(String format, Supplier&lt;FormatParser&gt; factory);
+    public FormatParser create(StreamFormat format);
+    public FormatParser create(String format);
+    public List&lt;String&gt; keys();
+}
+
+public record Span(int start, int end) {
+    public boolean containsInterior(int position);
+    public boolean contains(int position);
+    public int length();
+}
+</code></pre>
+<p>See the <a href="../extending/">Extending guide</a> for examples and extension boundaries.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../guides/" class="btn btn-neutral float-left" title="Guides"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../extending/" class="btn btn-neutral float-right" title="Extending">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../guides/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../extending/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

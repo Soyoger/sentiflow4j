@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/zh/extending/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>扩展指南 - SentiFlow4J</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u6269\u5c55\u6307\u5357";
+        var mkdocs_page_input_path = "zh/extending.md";
+        var mkdocs_page_url = "/sentiflow4j/zh/extending/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">快速开始</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">使用指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">参考手册</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">扩展指南</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-自定义常规策略">1. 自定义常规策略</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-自定义窗口策略">2. 自定义窗口策略</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-基于内置预设派生">3. 基于内置预设派生</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-语言配置">4. 语言配置</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-格式解析器">5. 格式解析器</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-扩展边界">6. 扩展边界</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-扩展点选择">7. 扩展点选择</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">设计说明</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">扩展指南</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/zh/extending.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="扩展指南">扩展指南</h1>
+<p><a href="../../extending/">English</a> | <a href="../">简体中文</a></p>
+<p>SentiFlow4J 提供三个扩展点：</p>
+<ol>
+<li>策略对象：标点、长度、时间和文本清理规则。</li>
+<li>语言配置：标点、收尾符和缩写。</li>
+<li>格式解析器：格式相关的原子块。</li>
+</ol>
+<h2 id="1-自定义常规策略">1. 自定义常规策略</h2>
+<p>构造 <code>Strategy</code> 后直接传给流，无需全局注册。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.Timing;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+import java.util.Set;
+
+Strategy support = Strategy.builder()
+        .name(&quot;support&quot;)
+        .firstTerminators(Set.of('，', '。', '？', '！', '：', '；', ',', '.', '?', '!', ':', ';'))
+        .restTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .firstMinLength(4)
+        .restMaxLength(80)
+        .timeout(0.8)
+        .timing(Timing.EAGER)
+        .build();
+
+SentenceStream stream = new SentenceStream(support);
+</code></pre>
+<p>策略对象不可变。使用 <code>toBuilder()</code> 派生变体：</p>
+<pre><code class="language-java">Strategy stricter = support.toBuilder().restMaxLength(50).build();
+</code></pre>
+<h2 id="2-自定义窗口策略">2. 自定义窗口策略</h2>
+<p>需要字符、token、累计时间或空闲时间窗口时，使用 <code>WindowStrategy</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.WindowCut;
+import io.github.soyoger.sentiflow.enums.WindowMode;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+WindowStrategy bounded = WindowStrategy
+        .builder(new Window(120, 40, 1.5, null, WindowMode.ANY))
+        .name(&quot;bounded&quot;)
+        .windowCut(WindowCut.NEAREST)
+        .build();
+
+SentenceStream stream = new SentenceStream(bounded);
+</code></pre>
+<p><code>WindowStrategy</code> 默认不带标点，只按阈值切分。需要标点提前切分时传入 <code>firstTerminators</code> / <code>restTerminators</code>；使用 <code>WindowCut.NEAREST</code> 且没有标点集时，切点退化为空白边界，再退化为硬切。</p>
+<p>只有需要所有配置维度都满足时才使用 <code>WindowMode.ALL</code>。</p>
+<h2 id="3-基于内置预设派生">3. 基于内置预设派生</h2>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.strategies.Presets;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+Strategy fast = Presets.FIRST_FAST_CAPPED.toBuilder().restMaxLength(24).build();
+
+WindowStrategy longChunks = Presets.WINDOW_CHARS
+        .toBuilder()
+        .name(&quot;long_chunks&quot;)
+        .window(Window.chars(160))
+        .build();
+
+SentenceStream a = new SentenceStream(fast);
+SentenceStream b = new SentenceStream(longChunks);
+</code></pre>
+<p>内置预设是共享的不可变值，<code>Presets</code> 的字段都是 <code>static final</code>，<code>toBuilder()</code> 不会改动预设本身。</p>
+<h2 id="4-语言配置">4. 语言配置</h2>
+<p>语言配置只包含数据。注册后与现有语言组合，再把规则用于自定义策略。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.languages.LanguageProfile;
+import io.github.soyoger.sentiflow.languages.Languages;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.support.CharSet;
+
+Languages.registry().register(new LanguageProfile(
+        &quot;es&quot;,
+        CharSet.of(&quot;.!?¡¿&quot;),
+        CharSet.of(&quot;.!?&quot;),
+        CharSet.of(&quot;)]}\&quot;'&quot;),
+        java.util.Set.of()));
+
+LanguageProfile profile = Languages.registry().combine(&quot;zh&quot;, &quot;en&quot;, &quot;es&quot;);
+
+Strategy custom = Strategy.builder()
+        .name(&quot;zh_en_es&quot;)
+        .firstTerminators(profile.terminators())
+        .restTerminators(profile.sentenceFinal())
+        .closers(profile.closers())
+        .abbreviations(profile.abbreviations())
+        .build();
+</code></pre>
+<p>约束：</p>
+<ul>
+<li><code>sentenceFinal</code> 必须是 <code>terminators</code> 的子集。</li>
+<li>字符集合只包含单字符（<code>Character</code>）。</li>
+<li>重复语言编码会被拒绝。</li>
+<li>内置预设只在类初始化时组合一次 <code>zh + en</code>，后续注册不会静默改变内置预设。</li>
+<li><code>Languages.registry()</code> 是共享单例；测试或插件可自行 <code>new LanguageRegistry()</code> 隔离。</li>
+</ul>
+<p><code>CharSet</code> 是构造字符集合的辅助类，提供 <code>of(String)</code>、<code>copy</code>、<code>union</code>、<code>words</code> 等方法。</p>
+<h2 id="5-格式解析器">5. 格式解析器</h2>
+<p>实现 <code>FormatParser</code>，并把工厂注册到 <code>FormatRegistry</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.formats.FormatParser;
+import io.github.soyoger.sentiflow.formats.Formats;
+
+class TableFormatParser implements FormatParser {
+
+    @Override
+    public boolean atomic() {
+        return false;
+    }
+
+    @Override
+    public void feed(String text) {
+    }
+
+    @Override
+    public void flush() {
+    }
+
+    @Override
+    public void reset() {
+    }
+}
+
+Formats.registry().register(&quot;table&quot;, TableFormatParser::new);
+FormatParser parser = Formats.registry().create(&quot;table&quot;);
+</code></pre>
+<p>有状态的解析器必须同时实现两个钩子，否则受保护区间会与待处理缓冲错位：</p>
+<ul>
+<li><code>protectedSpans()</code>：返回当前缓冲内不允许切开的半开区间。</li>
+<li><code>compact(int consumed)</code>：引擎发射片段后按已消费偏移收缩状态。</li>
+</ul>
+<p><code>FormatRegistry</code> 支持自定义字符串格式名。高层门面参数 <code>StreamFormat</code> 当前只有 <code>PLAIN</code> 和 <code>MARKDOWN</code>；自定义注册名是解析器层扩展点，通过 <code>StreamingSplitEngine.builder(rules, parser)</code> 直接注入。</p>
+<p>测试或插件可使用独立注册表：</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.formats.FormatRegistry;
+
+FormatRegistry registry = new FormatRegistry();
+registry.register(&quot;table&quot;, TableFormatParser::new);
+FormatParser parser = registry.create(&quot;table&quot;);
+</code></pre>
+<h2 id="6-扩展边界">6. 扩展边界</h2>
+<p>扩展必须遵守：</p>
+<ul>
+<li>不执行 I/O、不启动线程、不创建全局计时器。</li>
+<li>不绕过文本守恒，不重复输出已发射文本。</li>
+<li>不关闭格式层的原子保护。</li>
+<li>策略和窗口对象保持不可变。</li>
+<li>每条新规则添加表驱动测试。</li>
+<li>相关场景同时覆盖中文、英文和混排。</li>
+<li>中英文文档在同一次变更中更新。</li>
+</ul>
+<h2 id="7-扩展点选择">7. 扩展点选择</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>扩展点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不同标点或长度策略</td>
+<td><code>Strategy</code></td>
+</tr>
+<tr>
+<td>字符/token/时间窗口</td>
+<td><code>WindowStrategy</code></td>
+</tr>
+<tr>
+<td>新语言标点或缩写</td>
+<td><code>LanguageProfile</code></td>
+</tr>
+<tr>
+<td>新原子格式结构</td>
+<td><code>FormatParser</code></td>
+</tr>
+<tr>
+<td>框架专用管道</td>
+<td>外部适配器包</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../reference/" class="btn btn-neutral float-left" title="参考手册"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../design/" class="btn btn-neutral float-right" title="设计说明">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../reference/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../design/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

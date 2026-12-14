@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/design/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Design - SentiFlow4J</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Design";
+        var mkdocs_page_input_path = "en/design.md";
+        var mkdocs_page_url = "/sentiflow4j/design/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">Guides</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">Extending</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Design</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-goals">1. Goals</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-non-goals">2. Non-goals</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-architecture">3. Architecture</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#source-layout">Source layout</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#dependency-rules">Dependency rules</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-core-invariants">4. Core invariants</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-two-stage-segmentation">5. Two-stage segmentation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-two-strategy-types-and-built-in-presets">6. Two strategy types and built-in presets</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#regular-strategy">Regular Strategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowstrategy">WindowStrategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ten-built-in-presets">Ten built-in presets</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shared-rule-sets">Shared rule sets</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shared-defaults-for-the-ten-presets">Shared defaults for the ten presets</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#regular-presets">Regular presets</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#default">default</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#standard">standard</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#standard_markdown">standard_markdown</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#first_fast">first_fast</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#first_fast_capped">first_fast_capped</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tts">tts</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#window-presets">Window presets</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#window_chars">window_chars</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_tokens">window_tokens</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_time">window_time</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_hybrid">window_hybrid</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#derived-variants">Derived variants</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-window-dimensions">7. Window dimensions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-cut-selection">8. Cut selection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-markdown-coverage">9. Markdown coverage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-lifecycle-and-concurrency">10. Lifecycle and concurrency</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#11-performance-characteristics">11. Performance characteristics</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#12-design-patterns">12. Design patterns</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#13-decision-records">13. Decision records</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#14-testing-strategy">14. Testing strategy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#15-open-source-and-release-engineering">15. Open-source and release engineering</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Design</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/en/design.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="design">Design</h1>
+<p><a href="./">English</a> | <a href="../zh/design/">简体中文</a></p>
+<p>This page explains why SentiFlow4J is built the way it is. Exact signatures and defaults live in the <a href="../reference/">Reference</a>.</p>
+<h2 id="1-goals">1. Goals</h2>
+<p>SentiFlow4J normalizes LLM streaming tokens into sentences or blocks for UI, TTS, translation, and similar consumers.</p>
+<ol>
+<li>Treat plain text and Markdown separately.</li>
+<li>Share one semantic model between sync and async APIs.</li>
+<li>Keep splitting rules data-driven and replaceable.</li>
+<li>Support Chinese and English, including mixed text.</li>
+<li>Ship zero third-party runtime dependencies.</li>
+<li>Preserve text (except with Markdown cleaning) and never retract emitted output.</li>
+</ol>
+<h2 id="2-non-goals">2. Non-goals</h2>
+<ul>
+<li>Semantic or topical chunking.</li>
+<li>Tokenization or part-of-speech analysis.</li>
+<li>Framework-specific pipelines inside the core package.</li>
+<li>Full CommonMark parsing.</li>
+<li>HTML sanitization or content moderation.</li>
+<li>Automatic language detection in 1.0.</li>
+</ul>
+<h2 id="3-architecture">3. Architecture</h2>
+<pre><code class="language-text">chunk → FormatParser → BoundaryScanner → Strategy → Emitter
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stream facade</td>
+<td>Input validation (non-empty <code>String</code> only), scheduling, lifecycle</td>
+</tr>
+<tr>
+<td>Format parser</td>
+<td>Maintains plain/Markdown state and atomic blocks</td>
+</tr>
+<tr>
+<td>Boundary scanner</td>
+<td>Finds candidate boundaries, makes no decision</td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Decides cut, wait, merge, or force-cut</td>
+</tr>
+<tr>
+<td>Emitter</td>
+<td>Guarantees text conservation, deduplication, buffer compaction</td>
+</tr>
+</tbody>
+</table>
+<h3 id="source-layout">Source layout</h3>
+<pre><code class="language-text">src/main/java/io/github/soyoger/sentiflow/
+├── engine/          # engine, boundary scanning, cut computation
+├── enums/           # public enums
+├── errors/          # exception hierarchy
+├── formats/         # format parsers and registry
+├── languages/       # language profiles and registry
+├── strategies/      # strategy model, presets, validation, resolution
+├── streams/         # sync/async facades and iterable wrapper
+├── support/         # CharSet and other internal helpers
+└── SentiFlows.java  # facade entry point and public type summary
+</code></pre>
+<h3 id="dependency-rules">Dependency rules</h3>
+<ul>
+<li><code>strategies</code> does not depend on <code>streams</code>.</li>
+<li><code>formats</code> does not depend on concrete strategies.</li>
+<li><code>languages</code> only provides immutable data and registration.</li>
+<li>The core package depends on no LLM framework or SDK.</li>
+<li>Example-only log4j2 is scoped to the <code>examples</code> profile and never enters the published jar.</li>
+</ul>
+<h2 id="4-core-invariants">4. Core invariants</h2>
+<table>
+<thead>
+<tr>
+<th>Invariant</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text conservation</td>
+<td>With <code>stripMarkdown</code> off, <code>String.join("", outputs) == String.join("", inputs)</code>; cleaning removes Markdown syntax by design</td>
+</tr>
+<tr>
+<td>No retraction</td>
+<td>Emitted text is never modified or withdrawn</td>
+</tr>
+<tr>
+<td>Idempotent flush</td>
+<td>Repeated <code>flush()</code> yields no duplicate output</td>
+</tr>
+<tr>
+<td>Bounded plain text</td>
+<td>Ordinary buffers respect configured caps</td>
+</tr>
+<tr>
+<td>Atomic exception</td>
+<td>Markdown atomic blocks may temporarily exceed caps</td>
+</tr>
+</tbody>
+</table>
+<p>Chunk independence is conditional:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Chunk independent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character rules</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Content-based <code>TokenCounter</code> without time dimensions</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default feed-counting token window</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>maxWait</code> or <code>timeout</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Markdown atomic blocks</td>
+<td>Constrained by block integrity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-two-stage-segmentation">5. Two-stage segmentation</h2>
+<p>The <code>first_fast</code> family optimizes first-output latency while keeping later segments semantically whole. <code>default</code> and <code>standard</code> use one rule set throughout.</p>
+<ul>
+<li>First segment: rich punctuation with an optional minimum length.</li>
+<li>Later segments (only the <code>first_fast</code> family): sentence-final punctuation plus a length cap.</li>
+<li>After <code>flush()</code> resets state, the next round re-applies the first-segment rules.</li>
+</ul>
+<p>This is the main behavioral difference from splitters that use one rule set for the whole stream.</p>
+<h2 id="6-two-strategy-types-and-built-in-presets">6. Two strategy types and built-in presets</h2>
+<h3 id="regular-strategy">Regular <code>Strategy</code></h3>
+<p>Uses punctuation, <code>restMaxLength</code>, and a top-level <code>timeout</code>. No <code>window</code>.</p>
+<h3 id="windowstrategy"><code>WindowStrategy</code></h3>
+<p>Uses an explicit <code>Window</code> and <code>windowCut</code>. No <code>restMaxLength</code>, no top-level <code>timeout</code>.</p>
+<p>Terminator sets default to empty and cut only on thresholds; punctuation must be enabled explicitly via <code>toBuilder()</code>.</p>
+<p>This split keeps regular strategies from carrying a meaningless <code>window=null</code> and keeps the regular API smaller.</p>
+<h3 id="ten-built-in-presets">Ten built-in presets</h3>
+<p><code>Presets</code> exposes exactly ten presets: six regular <code>Strategy</code> values and four <code>WindowStrategy</code> values. Every preset is an immutable instance, and <code>toBuilder()</code> derivation never mutates the preset. Names resolve through <code>Presets.get(name)</code>; unknown names throw <code>StrategyNotFoundException</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Family</th>
+<th>Cut basis</th>
+<th>Caps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>Regular</td>
+<td>CN/EN punctuation</td>
+<td><code>hardLimit</code> only</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>Regular</td>
+<td>CN/EN plus multilingual punctuation</td>
+<td><code>hardLimit</code> only</td>
+</tr>
+<tr>
+<td><code>standard_markdown</code></td>
+<td>Regular</td>
+<td>Same as <code>standard</code></td>
+<td><code>hardLimit</code> only</td>
+</tr>
+<tr>
+<td><code>first_fast</code></td>
+<td>Regular</td>
+<td>Rich punctuation first, sentence-final only after</td>
+<td><code>hardLimit</code> only</td>
+</tr>
+<tr>
+<td><code>first_fast_capped</code></td>
+<td>Regular</td>
+<td>Same as <code>first_fast</code></td>
+<td><code>firstMinLength=4</code>, <code>restMaxLength=30</code></td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td>Regular</td>
+<td>Same as <code>first_fast_capped</code>, eager</td>
+<td><code>firstMinLength=4</code>, <code>restMaxLength=30</code>, <code>timeout=0.5</code></td>
+</tr>
+<tr>
+<td><code>window_chars</code></td>
+<td>Window</td>
+<td>Threshold only</td>
+<td><code>chars=30</code></td>
+</tr>
+<tr>
+<td><code>window_tokens</code></td>
+<td>Window</td>
+<td>Threshold only</td>
+<td><code>tokens=20</code></td>
+</tr>
+<tr>
+<td><code>window_time</code></td>
+<td>Window</td>
+<td>Threshold only</td>
+<td><code>maxWait=0.1</code></td>
+</tr>
+<tr>
+<td><code>window_hybrid</code></td>
+<td>Window</td>
+<td>Threshold only</td>
+<td><code>chars=30</code>, <code>tokens=20</code>, <code>maxWait=1.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shared-rule-sets">Shared rule sets</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Characters</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Defaults.TERMINATORS</code></td>
+<td><code>，。？！：；,.?!:;</code></td>
+<td>Union of the <code>zh</code> and <code>en</code> language profiles</td>
+</tr>
+<tr>
+<td><code>Defaults.SENTENCE_FINAL</code></td>
+<td><code>。？！.!?</code></td>
+<td>Sentence-final marks from the same profiles</td>
+</tr>
+<tr>
+<td><code>Defaults.MULTILINGUAL_TERMINATORS</code></td>
+<td><code>｡؟۔।॥።։។။།</code></td>
+<td>Sentence-final marks for scripts without built-in profiles</td>
+</tr>
+<tr>
+<td><code>Defaults.CLOSERS</code></td>
+<td><code>”’）》」』】</code> and <code>"')]}</code></td>
+<td>Closers from the same profiles</td>
+</tr>
+</tbody>
+</table>
+<p>All presets with a terminator set share these boundary rules:</p>
+<ul>
+<li>A boundary absorbs its punctuation plus immediately following punctuation and closers.</li>
+<li>A <code>.</code> followed by a letter or digit is not a boundary; <code>.</code> inside abbreviations or URLs is not a boundary.</li>
+<li>With <code>protectNumbers</code> on, <code>,</code> or <code>.</code> between two digits is not a boundary.</li>
+<li>A leading ordered list marker (<code>1.</code> or <code>1)</code>) is not a boundary.</li>
+<li>Under <code>confirmed</code> timing, sentence-final punctuation at the buffer end is not yet a confirmed boundary; <code>eager</code> emits immediately.</li>
+<li><code>flush()</code> is the only path that ignores all caps and atomic blocks, and it resets first-segment state.</li>
+</ul>
+<h3 id="shared-defaults-for-the-ten-presets">Shared defaults for the ten presets</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protectNumbers</code></td>
+<td><code>true</code></td>
+<td><code>,</code> or <code>.</code> between digits is never split</td>
+</tr>
+<tr>
+<td><code>closers</code></td>
+<td><code>Defaults.CLOSERS</code></td>
+<td>Closing quotes and brackets stay with their segment</td>
+</tr>
+<tr>
+<td><code>abbreviations</code></td>
+<td>empty set</td>
+<td>Exception unless a preset enables it</td>
+</tr>
+<tr>
+<td><code>stripMarkdown</code></td>
+<td><code>false</code></td>
+<td>Keep Markdown syntax</td>
+</tr>
+<tr>
+<td><code>mergeListMarkers</code></td>
+<td><code>false</code></td>
+<td>List markers may become their own segment</td>
+</tr>
+<tr>
+<td><code>preserveCode</code></td>
+<td><code>true</code></td>
+<td>Fenced and inline code stay atomic</td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td><code>Timing.CONFIRMED</code></td>
+<td>Sentence-final punctuation waits for context</td>
+</tr>
+</tbody>
+</table>
+<p><code>hardLimit</code> (default 4096) applies to every preset, including those with no other cap. <code>stripMarkdown</code>, <code>mergeListMarkers</code>, and <code>preserveCode</code> only take effect on Markdown streams.</p>
+<h3 id="regular-presets">Regular presets</h3>
+<h4 id="default"><code>default</code></h4>
+<pre><code class="language-java">Strategy DEFAULT = Strategy.of(&quot;default&quot;);
+</code></pre>
+<ul>
+<li>Uses <code>Defaults.TERMINATORS</code> for both segments: one rule set for the whole stream.</li>
+<li>No <code>firstMinLength</code>, <code>restMaxLength</code>, or <code>timeout</code>: only <code>hardLimit</code> can force a cut.</li>
+<li>Segment length is fully punctuation-driven and varies with input.</li>
+<li>Fits cases where one punctuation rule set is enough.</li>
+</ul>
+<h4 id="standard"><code>standard</code></h4>
+<pre><code class="language-java">Strategy STANDARD = Strategy.builder()
+        .name(&quot;standard&quot;)
+        .firstTerminators(STANDARD_TERMINATORS)
+        .restTerminators(STANDARD_TERMINATORS)
+        .build();
+</code></pre>
+<ul>
+<li>Adds 10 sentence-final marks for scripts without built-in profiles, in both stages.</li>
+<li>Without them, such scripts would have no candidate boundary and wait for <code>hardLimit</code> or <code>flush()</code>.</li>
+<li>Otherwise identical to <code>default</code>: no length or time caps.</li>
+<li>Fits mixed Chinese, English, and other scripts.</li>
+</ul>
+<h4 id="standard_markdown"><code>standard_markdown</code></h4>
+<pre><code class="language-java">Strategy STANDARD_MARKDOWN = STANDARD.toBuilder()
+        .name(&quot;standard_markdown&quot;)
+        .abbreviations(EnProfile.EN.abbreviations())
+        .stripMarkdown(true)
+        .mergeListMarkers(true)
+        .build();
+</code></pre>
+<ul>
+<li>Same terminator set as <code>standard</code>, plus English abbreviations, so <code>dr.</code>, <code>e.g.</code>, and <code>u.s.</code> do not trigger a cut.</li>
+<li><code>stripMarkdown=true</code> removes Markdown syntax from output: the sanctioned exception to text conservation.</li>
+<li><code>mergeListMarkers=true</code> drops list markers but keeps indentation, so a marker never becomes its own segment.</li>
+<li><code>preserveCode=true</code> keeps fenced and inline code while cleaning other syntax.</li>
+<li>Fits Markdown model output rendered as plain text.</li>
+</ul>
+<h4 id="first_fast"><code>first_fast</code></h4>
+<pre><code class="language-java">Strategy FIRST_FAST = Strategy.builder()
+        .name(&quot;first_fast&quot;)
+        .restTerminators(Defaults.SENTENCE_FINAL)
+        .build();
+</code></pre>
+<ul>
+<li>First segment uses <code>Defaults.TERMINATORS</code>, so the first comma or colon releases the opening text.</li>
+<li>Later segments use only <code>。？！.!?</code> to stay semantically whole.</li>
+<li>No length or time caps; after <code>flush()</code> the next round re-applies first-segment rules.</li>
+<li>Fits cases where time-to-first-token matters more than early granularity.</li>
+</ul>
+<h4 id="first_fast_capped"><code>first_fast_capped</code></h4>
+<pre><code class="language-java">Strategy FIRST_FAST_CAPPED = FIRST_FAST.toBuilder()
+        .name(&quot;first_fast_capped&quot;)
+        .firstMinLength(4)
+        .restMaxLength(30)
+        .build();
+</code></pre>
+<ul>
+<li><code>firstMinLength=4</code> requires the first boundary at offset 4 or later, avoiding one- or two-character openings.</li>
+<li><code>restMaxLength=30</code> force-cuts when later buffers exceed 30 characters; the first segment is unaffected.</li>
+<li>Force cuts always use <code>nearest</code>: punctuation, then whitespace, then a hard cut. Numbers, versions, and URLs may push the offset out at most twice, 25% each.</li>
+<li>Fits subtitles and speech, where long unpunctuated text still needs a bound.</li>
+</ul>
+<h4 id="tts"><code>tts</code></h4>
+<pre><code class="language-java">Strategy TTS = FIRST_FAST_CAPPED.toBuilder()
+        .name(&quot;tts&quot;)
+        .stripMarkdown(true)
+        .preserveCode(false)
+        .timeout(0.5)
+        .timing(Timing.EAGER)
+        .build();
+</code></pre>
+<ul>
+<li>Inherits <code>firstMinLength=4</code>, <code>restMaxLength=30</code>, and two-stage punctuation.</li>
+<li><code>timing=EAGER</code> emits on configured punctuation without waiting for context; a closer arriving in the next token falls into the following segment.</li>
+<li><code>timeout=0.5</code> releases pending text after half a second without input, still preferring punctuation via <code>nearest</code>.</li>
+<li><code>stripMarkdown=true</code> with <code>preserveCode=false</code> removes both Markdown syntax and code content, because speech should read neither markers nor code.</li>
+<li>Fits real-time speech synthesis.</li>
+</ul>
+<h3 id="window-presets">Window presets</h3>
+<p>All four are <code>WindowStrategy</code> with <code>windowCut=WindowCut.DIRECT</code>, empty terminator sets, and no <code>restMaxLength</code> or top-level <code>timeout</code>. Only thresholds cut: direct takes <code>max(1, limit)</code>, deliberately bypassing punctuation, whitespace, and atomic protection. <code>flush()</code> still releases the trailing residue.</p>
+<h4 id="window_chars"><code>window_chars</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_CHARS = WindowStrategy.builder(Window.chars(30))
+        .name(&quot;window_chars&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>Emits once the buffer reaches 30 characters, exactly at offset 30.</li>
+<li>Chunk independent: the same text produces the same segments however it is chunked.</li>
+<li>May split words, numbers, or URLs in half.</li>
+<li>Fits cases where a fixed character budget beats word integrity.</li>
+</ul>
+<h4 id="window_tokens"><code>window_tokens</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_TOKENS = WindowStrategy.builder(Window.tokens(20))
+        .name(&quot;window_tokens&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>Fires at 20 tokens. Without an injected <code>TokenCounter</code>, counting is non-empty <code>feed()</code> calls since the last emit and the cut is the whole buffer, so segment length depends on chunking.</li>
+<li>With an injected <code>TokenCounter</code>, the threshold maps back to a character offset through a small lexer, keeping the cut deterministic and chunk independent.</li>
+<li>Fits downstream billing or rate limits measured in tokens.</li>
+</ul>
+<h4 id="window_time"><code>window_time</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_TIME = WindowStrategy.builder(Window.maxWait(0.1))
+        .name(&quot;window_time&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>Emits the whole buffer once it has been non-empty for 100 ms.</li>
+<li><code>maxWait</code> measures buffer age, not idleness, so a steadily fed stream also emits roughly every 100 ms.</li>
+<li>Timers are evaluated in <code>feed()</code> and <code>flushDue()</code>; when the producer stops, <code>flushDue()</code> or <code>flush()</code> must release the text.</li>
+<li>Fits latency-sensitive UIs with variable segment length.</li>
+</ul>
+<h4 id="window_hybrid"><code>window_hybrid</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_HYBRID = WindowStrategy.builder(
+                new Window(30, 20, 1.0, null, WindowMode.ANY))
+        .name(&quot;window_hybrid&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>Default <code>WindowMode.ANY</code>: whichever arrives first wins among 30 characters, 20 tokens, and 1 second.</li>
+<li>The cut uses the first triggered dimension in the stable order <code>chars</code>, <code>tokens</code>, <code>max_wait</code>, <code>timeout</code>.</li>
+<li><code>toBuilder().window(new Window(30, 20, 1.0, null, WindowMode.ALL))</code> requires every dimension and takes the last triggered offset.</li>
+<li>A good general cap: short segments under load, with a time backstop when the stream stalls.</li>
+</ul>
+<h3 id="derived-variants">Derived variants</h3>
+<pre><code class="language-java">WindowStrategy short20 = Presets.WINDOW_CHARS.toBuilder()
+        .window(Window.chars(20))
+        .build();
+
+WindowStrategy marked = Presets.WINDOW_CHARS.toBuilder()
+        .firstTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .restTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<ul>
+<li><code>toBuilder()...build()</code> re-validates and returns a new immutable instance; the preset is untouched.</li>
+<li>Adding terminators back to a window strategy re-enables punctuation cuts; <code>nearest</code> then degrades through punctuation, whitespace, and hard cut.</li>
+<li>The families do not mix: <code>Strategy</code> has no <code>window</code>, and <code>WindowStrategy</code> has no <code>restMaxLength</code> or top-level <code>timeout</code>.</li>
+</ul>
+<h2 id="7-window-dimensions">7. Window dimensions</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Measures</th>
+<th>Starts at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chars</code></td>
+<td>Buffered characters</td>
+<td>Buffer start</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td>Feed count or injected counter</td>
+<td>Buffer start</td>
+</tr>
+<tr>
+<td><code>maxWait</code></td>
+<td>Elapsed time</td>
+<td>First non-empty buffer</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>Idle time</td>
+<td>Last <code>feed()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>WindowMode.ANY</code> is the default to keep latency bounds. <code>ALL</code> is only for cases where every condition must hold.</p>
+<h2 id="8-cut-selection">8. Cut selection</h2>
+<p><code>direct</code> favors deterministic offsets and low cost, at the risk of splitting words, numbers, or URLs.</p>
+<p><code>nearest</code> protects semantic boundaries:</p>
+<ol>
+<li>Nearest punctuation and closers.</li>
+<li>Whitespace or token boundaries.</li>
+<li>Hard cut.</li>
+</ol>
+<p>Without a terminator set, <code>nearest</code> degrades to whitespace, then to a hard cut.</p>
+<p>Regular <code>restMaxLength</code> always uses <code>nearest</code>.</p>
+<h2 id="9-markdown-coverage">9. Markdown coverage</h2>
+<p>The parser covers a practical subset:</p>
+<ul>
+<li>ATX headings.</li>
+<li>Backtick or tilde fenced code blocks.</li>
+<li>Single- and multi-backtick inline code.</li>
+<li>Block HTML tags and comments, protected until a blank line.</li>
+<li>Emphasis, lists, quotes, links, images, tables, thematic breaks.</li>
+<li>Hard line breaks.</li>
+</ul>
+<p>Block mode (<code>StreamMode.BLOCK</code>) emits by block structure rather than sentence punctuation: whole table rows, whole heading and thematic-break lines, blank-line separated paragraphs, and atomic fenced or HTML blocks. List markers stay with the first sentence.</p>
+<p>A closed fence is not a block terminator by itself, matching the Python reference: after the closing fence the block still needs a blank line or <code>flush()</code>.</p>
+<p>Not covered: full CommonMark, footnotes, entity decoding, math rendering, or faithful nested-block semantics.</p>
+<p>Degradation rules:</p>
+<ul>
+<li>Unclosed fence: emitted as a complete code block at end of input.</li>
+<li>Unclosed inline code: backticks treated as ordinary characters.</li>
+<li>Malformed table: degrades to a paragraph without losing text.</li>
+<li>Unknown Markdown: degrades to plain text.</li>
+</ul>
+<p>Priority:</p>
+<ol>
+<li>Text conservation.</li>
+<li>Atomic block integrity.</li>
+<li>Window, <code>restMaxLength</code>, and <code>hardLimit</code>.</li>
+<li>Sentence punctuation.</li>
+</ol>
+<p>Window presets configure no punctuation, so rule 4 does not apply to them.</p>
+<h2 id="10-lifecycle-and-concurrency">10. Lifecycle and concurrency</h2>
+<pre><code class="language-text">EMPTY → BUFFERING → EMPTY
+  │          │
+  │          └── flush() → EMPTY
+  └── close() → CLOSED
+</code></pre>
+<ul>
+<li>Stream instances are not thread-safe.</li>
+<li>Async instances reject concurrent <code>feed()</code>; <code>CompletableFuture</code> does not guarantee submission order equals completion order.</li>
+<li>Strategy and window objects are immutable and shareable.</li>
+<li>Cancellation exceptions propagate unchanged.</li>
+<li><code>close()</code> never calls <code>flush()</code> implicitly.</li>
+</ul>
+<h2 id="11-performance-characteristics">11. Performance characteristics</h2>
+<p>The current implementation re-analyzes the pending buffer on every <code>feed()</code> and after compaction. This keeps offsets correct under any chunk boundary at the cost of rescanning buffered text.</p>
+<ul>
+<li>Plain text is bounded by <code>hardLimit</code>, <code>restMaxLength</code>, or window dimensions, so the pending buffer and per-<code>feed()</code> cost stay bounded in practice.</li>
+<li>Atomic blocks (unclosed fences, unclosed HTML blocks) are the exception: they buffer until closed or until an explicit <code>flush()</code>, and per-call cost grows with block size.</li>
+<li>Output compacts the buffer by consumed offset; candidate boundaries are not cached across <code>feed()</code>.</li>
+<li>Incremental scanning is a possible future optimization, not a current guarantee.</li>
+</ul>
+<p>When accepting untrusted or very long atomic content, cap input size and use <code>flush()</code> as a backstop.</p>
+<h2 id="12-design-patterns">12. Design patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>Rules separate from stream orchestration</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Lifecycle and Markdown state machines</td>
+</tr>
+<tr>
+<td>Chain of Responsibility</td>
+<td>Parser → Scanner → Strategy → Emitter</td>
+</tr>
+<tr>
+<td>Adapter</td>
+<td>Four format/sync facades share semantics</td>
+</tr>
+<tr>
+<td>Factory Method</td>
+<td>Wrapper entries create streams per format</td>
+</tr>
+<tr>
+<td>Immutable Value Object</td>
+<td><code>Window</code>, <code>Strategy</code>, <code>WindowStrategy</code>, <code>LanguageProfile</code>, <code>Span</code></td>
+</tr>
+<tr>
+<td>Template Method</td>
+<td>Sync/async share the <code>BaseStream</code> lifecycle template</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>Language and format extension points</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-decision-records">13. Decision records</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrap with <code>Sentences.of()</code> / <code>SentiFlows.sentences()</code></td>
+<td>Output units are sentences or blocks, so no <code>split</code> alias</td>
+</tr>
+<tr>
+<td>Four stream facades</td>
+<td>Plain and Markdown state machines differ; sync and async scheduling differ</td>
+</tr>
+<tr>
+<td>Two strategy types</td>
+<td>Regular strategies should not carry a useless <code>window=null</code></td>
+</tr>
+<tr>
+<td>Ten presets</td>
+<td>Six regular cover common behavior, four window cover explicit caps</td>
+</tr>
+<tr>
+<td>Two-stage segmentation in <code>first_fast</code></td>
+<td>First-sentence latency and later integrity need different rules; other presets keep one rule set</td>
+</tr>
+<tr>
+<td>Separate <code>maxWait</code> and <code>timeout</code></td>
+<td>Total wait and idle residue are different problems</td>
+</tr>
+<tr>
+<td><code>firstMinLength=4</code></td>
+<td>Avoids overly short openings while releasing common first sentences quickly</td>
+</tr>
+<tr>
+<td><code>restMaxLength=30</code></td>
+<td>Fits speech and subtitle segments</td>
+</tr>
+<tr>
+<td>Window defaults to <code>direct</code></td>
+<td>Deterministic cap, low cost</td>
+</tr>
+<tr>
+<td>Window presets carry no punctuation</td>
+<td>Window semantics are pure cap-based truncation; punctuation would make segment length unpredictable</td>
+</tr>
+<tr>
+<td>No global mutable strategy registry</td>
+<td>Avoids shared state and cross-request surprises</td>
+</tr>
+<tr>
+<td>Python is the behavioral baseline</td>
+<td>The same input should produce the same output, easing cross-language migration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-testing-strategy">14. Testing strategy</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facade</td>
+<td>Version, factory methods, public types</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Enums, defaults, immutability, validation, presets</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Built-ins, combination, registration, validation</td>
+</tr>
+<tr>
+<td>Formats</td>
+<td>Plain parser, Markdown contract, registry</td>
+</tr>
+<tr>
+<td>Streams</td>
+<td>Construction, lifecycle, sync/async, errors</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Cut selection, window dimensions, atomic blocks, boundary rules</td>
+</tr>
+</tbody>
+</table>
+<p>Timing tests should use an injectable clock (<code>StreamingSplitEngine.Builder.clock(LongSupplier)</code>) instead of real sleeps.</p>
+<h2 id="15-open-source-and-release-engineering">15. Open-source and release engineering</h2>
+<p>Required repository files:</p>
+<ul>
+<li><code>LICENSE</code></li>
+<li><code>README.md</code> and <code>README.zh-CN.md</code></li>
+<li><code>pom.xml</code></li>
+<li>CI workflows</li>
+</ul>
+<p>Packaging constraints:</p>
+<ul>
+<li>Standard Maven layout, sources under <code>src/main/java</code>.</li>
+<li>Examples under <code>src/examples/java</code>, compiled only in the <code>examples</code> profile.</li>
+<li>No runtime dependencies in the current version.</li>
+<li>Java 21 baseline.</li>
+<li>Example logging configuration never enters the published jar.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../extending/" class="btn btn-neutral float-left" title="Extending"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../extending/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

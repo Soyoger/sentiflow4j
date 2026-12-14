@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/extending/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Extending - SentiFlow4J</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Extending";
+        var mkdocs_page_input_path = "en/extending.md";
+        var mkdocs_page_url = "/sentiflow4j/extending/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">Guides</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Extending</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-custom-regular-strategy">1. Custom regular strategy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-custom-window-strategy">2. Custom window strategy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-derive-from-built-in-presets">3. Derive from built-in presets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-language-profiles">4. Language profiles</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-format-parsers">5. Format parsers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-extension-boundaries">6. Extension boundaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-choosing-an-extension-point">7. Choosing an extension point</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">Design</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Extending</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/en/extending.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="extending">Extending</h1>
+<p><a href="./">English</a> | <a href="../zh/extending/">简体中文</a></p>
+<p>SentiFlow4J offers three extension points:</p>
+<ol>
+<li>Strategy objects: punctuation, length, timing, and text-cleaning rules.</li>
+<li>Language profiles: terminators, closers, and abbreviations.</li>
+<li>Format parsers: format-specific atomic blocks.</li>
+</ol>
+<h2 id="1-custom-regular-strategy">1. Custom regular strategy</h2>
+<p>Build a <code>Strategy</code> and pass it to a stream directly. No global registration needed.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.Timing;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+import java.util.Set;
+
+Strategy support = Strategy.builder()
+        .name(&quot;support&quot;)
+        .firstTerminators(Set.of(',', '.', '?', '!', ':', ';', '，', '。', '？', '！', '：', '；'))
+        .restTerminators(Set.of('.', '!', '?', '。', '！', '？'))
+        .firstMinLength(4)
+        .restMaxLength(80)
+        .timeout(0.8)
+        .timing(Timing.EAGER)
+        .build();
+
+SentenceStream stream = new SentenceStream(support);
+</code></pre>
+<p>Strategy objects are immutable. Derive variants with <code>toBuilder()</code>:</p>
+<pre><code class="language-java">Strategy stricter = support.toBuilder().restMaxLength(50).build();
+</code></pre>
+<h2 id="2-custom-window-strategy">2. Custom window strategy</h2>
+<p>Use <code>WindowStrategy</code> for character, token, buffer-age, or idle-time windows.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.WindowCut;
+import io.github.soyoger.sentiflow.enums.WindowMode;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+WindowStrategy bounded = WindowStrategy
+        .builder(new Window(120, 40, 1.5, null, WindowMode.ANY))
+        .name(&quot;bounded&quot;)
+        .windowCut(WindowCut.NEAREST)
+        .build();
+
+SentenceStream stream = new SentenceStream(bounded);
+</code></pre>
+<p><code>WindowStrategy</code> defaults to no terminators and cuts only on thresholds. Pass <code>firstTerminators</code> / <code>restTerminators</code> to allow punctuation cuts; with <code>WindowCut.NEAREST</code> and no terminators, the cut degrades to whitespace and then to a hard cut.</p>
+<p>Use <code>WindowMode.ALL</code> only when every configured dimension must be satisfied.</p>
+<h2 id="3-derive-from-built-in-presets">3. Derive from built-in presets</h2>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.strategies.Presets;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+Strategy fast = Presets.FIRST_FAST_CAPPED.toBuilder().restMaxLength(24).build();
+
+WindowStrategy longChunks = Presets.WINDOW_CHARS
+        .toBuilder()
+        .name(&quot;long_chunks&quot;)
+        .window(Window.chars(160))
+        .build();
+
+SentenceStream a = new SentenceStream(fast);
+SentenceStream b = new SentenceStream(longChunks);
+</code></pre>
+<p>Presets are shared immutable values: <code>Presets</code> fields are <code>static final</code>, and <code>toBuilder()</code> never mutates them.</p>
+<h2 id="4-language-profiles">4. Language profiles</h2>
+<p>A language profile is data only. Register it, combine it with existing languages, then feed the result into a custom strategy.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.languages.LanguageProfile;
+import io.github.soyoger.sentiflow.languages.Languages;
+import io.github.soyoger.sentiflow.strategies.Strategy;
+import io.github.soyoger.sentiflow.support.CharSet;
+
+Languages.registry().register(new LanguageProfile(
+        &quot;es&quot;,
+        CharSet.of(&quot;.!?¡¿&quot;),
+        CharSet.of(&quot;.!?&quot;),
+        CharSet.of(&quot;)]}\&quot;'&quot;),
+        java.util.Set.of()));
+
+LanguageProfile profile = Languages.registry().combine(&quot;zh&quot;, &quot;en&quot;, &quot;es&quot;);
+
+Strategy custom = Strategy.builder()
+        .name(&quot;zh_en_es&quot;)
+        .firstTerminators(profile.terminators())
+        .restTerminators(profile.sentenceFinal())
+        .closers(profile.closers())
+        .abbreviations(profile.abbreviations())
+        .build();
+</code></pre>
+<p>Constraints:</p>
+<ul>
+<li><code>sentenceFinal</code> must be a subset of <code>terminators</code>.</li>
+<li>Character sets hold single characters only (<code>Character</code>).</li>
+<li>Duplicate language codes are rejected.</li>
+<li>Built-in presets combine <code>zh + en</code> once at class initialization; later registration never silently changes them.</li>
+<li><code>Languages.registry()</code> is a shared singleton; tests or plugins can construct their own <code>LanguageRegistry</code>.</li>
+</ul>
+<p><code>CharSet</code> is a helper for building character sets: <code>of(String)</code>, <code>copy</code>, <code>union</code>, <code>words</code>, and more.</p>
+<h2 id="5-format-parsers">5. Format parsers</h2>
+<p>Implement <code>FormatParser</code> and register a factory with <code>FormatRegistry</code>.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.formats.FormatParser;
+import io.github.soyoger.sentiflow.formats.Formats;
+
+class TableFormatParser implements FormatParser {
+
+    @Override
+    public boolean atomic() {
+        return false;
+    }
+
+    @Override
+    public void feed(String text) {
+    }
+
+    @Override
+    public void flush() {
+    }
+
+    @Override
+    public void reset() {
+    }
+}
+
+Formats.registry().register(&quot;table&quot;, TableFormatParser::new);
+FormatParser parser = Formats.registry().create(&quot;table&quot;);
+</code></pre>
+<p>Stateful parsers must implement both hooks, or protected spans drift out of sync with the pending buffer:</p>
+<ul>
+<li><code>protectedSpans()</code>: half-open ranges that must not be split.</li>
+<li><code>compact(int consumed)</code>: shrink state by consumed offsets after the engine emits.</li>
+</ul>
+<p><code>FormatRegistry</code> accepts custom string format names. The high-level facade parameter <code>StreamFormat</code> currently offers only <code>PLAIN</code> and <code>MARKDOWN</code>; custom names are a parser-layer extension, injected directly via <code>StreamingSplitEngine.builder(rules, parser)</code>.</p>
+<p>Tests or plugins can use an isolated registry:</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.formats.FormatRegistry;
+
+FormatRegistry registry = new FormatRegistry();
+registry.register(&quot;table&quot;, TableFormatParser::new);
+FormatParser parser = registry.create(&quot;table&quot;);
+</code></pre>
+<h2 id="6-extension-boundaries">6. Extension boundaries</h2>
+<p>Extensions must:</p>
+<ul>
+<li>Perform no I/O, start no threads, create no global timers.</li>
+<li>Respect text conservation, never emitting the same text twice.</li>
+<li>Not disable format-layer atomic protection.</li>
+<li>Keep strategy and window objects immutable.</li>
+<li>Add table-driven tests for every new rule.</li>
+<li>Cover Chinese, English, and mixed text for the affected scenario.</li>
+<li>Update Chinese and English docs in the same change.</li>
+</ul>
+<h2 id="7-choosing-an-extension-point">7. Choosing an extension point</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Extension point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Different punctuation or length rules</td>
+<td><code>Strategy</code></td>
+</tr>
+<tr>
+<td>Character / token / time windows</td>
+<td><code>WindowStrategy</code></td>
+</tr>
+<tr>
+<td>New language punctuation or abbreviations</td>
+<td><code>LanguageProfile</code></td>
+</tr>
+<tr>
+<td>New atomic format structure</td>
+<td><code>FormatParser</code></td>
+</tr>
+<tr>
+<td>Framework-specific pipeline</td>
+<td>External adapter package</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../reference/" class="btn btn-neutral float-left" title="Reference"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../design/" class="btn btn-neutral float-right" title="Design">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../reference/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../design/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

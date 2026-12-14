@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/zh/guides/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>使用指南 - SentiFlow4J</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u4f7f\u7528\u6307\u5357";
+        var mkdocs_page_input_path = "zh/guides.md";
+        var mkdocs_page_url = "/sentiflow4j/zh/guides/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">快速开始</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">使用指南</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-流式模型">1. 流式模型</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#推模式">推模式</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#拉模式">拉模式</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#异步推模式">异步推模式</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-markdown">2. Markdown</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#句子模式与块模式">句子模式与块模式</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-时间与窗口">3. 时间与窗口</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#同步时间驱动">同步时间驱动</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#token-窗口">token 窗口</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#直接切与就近切">直接切与就近切</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-生命周期">4. 生命周期</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-错误与恢复">5. 错误与恢复</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-并发约束">6. 并发约束</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-生产接入清单">7. 生产接入清单</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-性能">8. 性能</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">参考手册</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">扩展指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">设计说明</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">使用指南</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/zh/guides.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="使用指南">使用指南</h1>
+<p><a href="../../guides/">English</a> | <a href="../">简体中文</a></p>
+<h2 id="1-流式模型">1. 流式模型</h2>
+<p>SentiFlow4J 提供四个流门面和两个拉模式入口。</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>输入</th>
+<th>输出方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SentenceStream</code></td>
+<td>同步纯文本分块</td>
+<td>推模式</td>
+</tr>
+<tr>
+<td><code>MarkdownStream</code></td>
+<td>同步 Markdown 分块</td>
+<td>推模式</td>
+</tr>
+<tr>
+<td><code>AsyncStreams.AsyncSentenceStream</code></td>
+<td>异步纯文本分块</td>
+<td>推模式</td>
+</tr>
+<tr>
+<td><code>AsyncStreams.AsyncMarkdownStream</code></td>
+<td>异步 Markdown 分块</td>
+<td>推模式</td>
+</tr>
+<tr>
+<td><code>Sentences.of()</code></td>
+<td>同步 <code>Iterable&lt;String&gt;</code></td>
+<td>拉模式</td>
+</tr>
+<tr>
+<td><code>SentiFlows.sentences()</code></td>
+<td>同步 <code>Iterable&lt;String&gt;</code></td>
+<td>拉模式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="推模式">推模式</h3>
+<p>当应用需要控制分块到达、调度或背压时，使用推模式。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(&quot;default&quot;);
+
+for (String chunk : chunks) {
+    for (String sentence : stream.feed(chunk)) {
+        handle(sentence);
+    }
+}
+
+for (String sentence : stream.flush()) {
+    handle(sentence);
+}
+
+stream.close();
+</code></pre>
+<h3 id="拉模式">拉模式</h3>
+<p>当输入已经是 <code>Iterable</code> 时，用 <code>Sentences.of()</code> 直接得到惰性 <code>Stream&lt;String&gt;</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamFormat;
+import io.github.soyoger.sentiflow.streams.Sentences;
+
+Sentences.of(chunks, StreamFormat.PLAIN)
+        .forEach(this::handle);
+</code></pre>
+<p>包装结果在 <code>Stream.close()</code> 时关闭内部流。用 <code>try-with-resources</code> 或 <code>onClose</code> 保证释放：</p>
+<pre><code class="language-java">try (var sentences = Sentences.of(chunks, StreamFormat.PLAIN)) {
+    sentences.forEach(this::handle);
+}
+</code></pre>
+<h3 id="异步推模式">异步推模式</h3>
+<p>异步门面把每个操作提交到 <code>Executor</code>，返回 <code>CompletableFuture</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.AsyncStreams;
+
+import java.util.concurrent.Executors;
+
+var executor = Executors.newVirtualThreadPerTaskExecutor();
+var stream = new AsyncStreams.AsyncSentenceStream(&quot;first_fast&quot;, executor);
+
+for (String chunk : chunks) {
+    stream.feed(chunk).thenAccept(segments -&gt; segments.forEach(this::handle));
+}
+stream.flush().thenAccept(segments -&gt; segments.forEach(this::handle));
+stream.close();
+</code></pre>
+<h2 id="2-markdown">2. Markdown</h2>
+<p><code>MarkdownStream</code> 和 <code>AsyncMarkdownStream</code> 默认使用 <code>standard_markdown</code>。</p>
+<p>Markdown 解析先保护原子块，再执行句子策略：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>目标行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>围栏代码块</td>
+<td>作为完整块输出</td>
+</tr>
+<tr>
+<td>行内代码</td>
+<td>反引号内部不切分</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>按完整行或完整表输出，不吐半行</td>
+</tr>
+<tr>
+<td>标题、引用</td>
+<td>行内允许按句切，块边界也输出</td>
+</tr>
+<tr>
+<td>列表项</td>
+<td>序号与首句合并</td>
+</tr>
+<tr>
+<td>HTML 块</td>
+<td>作为原子块保留，直到空行</td>
+</tr>
+<tr>
+<td>未知 Markdown</td>
+<td>降级为普通文本，不丢字</td>
+</tr>
+</tbody>
+</table>
+<p>解析器覆盖实用的 Markdown 子集，不承诺完整 CommonMark。未闭合围栏、畸形表格和未知结构必须安全降级。</p>
+<h3 id="句子模式与块模式">句子模式与块模式</h3>
+<ul>
+<li><code>StreamMode.SENTENCE</code>：按句子输出，同时遵守原子块边界。</li>
+<li><code>StreamMode.BLOCK</code>：按段落、标题、列表项、表格、围栏等块输出。</li>
+</ul>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamMode;
+import io.github.soyoger.sentiflow.strategies.StrategyRef;
+import io.github.soyoger.sentiflow.streams.MarkdownStream;
+
+MarkdownStream stream = new MarkdownStream(
+        StrategyRef.named(&quot;standard_markdown&quot;), StreamMode.BLOCK, 4096, null);
+</code></pre>
+<p>块模式的切分依据只有三类：整行表格、整行标题或分割线、空行分隔的段落。</p>
+<p>围栏代码块闭合<strong>本身不是</strong>块终止信号：闭合围栏后仍会缓冲，直到遇到空行或调用 <code>flush()</code>。这与 Python 版一致。</p>
+<h2 id="3-时间与窗口">3. 时间与窗口</h2>
+<p>两类时间语义刻意分开：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>起点</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Window.maxWait</code></td>
+<td>缓冲首次非空</td>
+<td>限制最长等待</td>
+</tr>
+<tr>
+<td><code>Window.timeout</code></td>
+<td>最后一次 <code>feed()</code></td>
+<td>刷新空闲残句</td>
+</tr>
+<tr>
+<td><code>Strategy.timeout</code></td>
+<td>最后一次 <code>feed()</code></td>
+<td>常规策略的空闲超时</td>
+</tr>
+</tbody>
+</table>
+<h3 id="同步时间驱动">同步时间驱动</h3>
+<p>同步流没有后台计时器。需要由调用方在合适时机调用 <code>flushDue()</code>。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(&quot;window_time&quot;);
+
+for (String chunk : chunks) {
+    for (String sentence : stream.feed(chunk)) {
+        handle(sentence);
+    }
+    for (String sentence : stream.flushDue()) {
+        handle(sentence);
+    }
+}
+
+for (String sentence : stream.flush()) {
+    handle(sentence);
+}
+</code></pre>
+<p><code>nextTimeout()</code> 返回距离下一次时间驱动发射的秒数，可用于安排定时任务；没有时间维度时返回 <code>null</code>。</p>
+<h3 id="token-窗口">token 窗口</h3>
+<p>未注入自定义计数器时，一次 <code>feed()</code> 计为一个 token。它适合控制节奏，但结果受分块边界影响。</p>
+<p>需要模型 token 语义或分块无关结果时，注入 <code>TokenCounter</code>（函数式接口，签名 <code>int count(String text)</code>）。</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamMode;
+import io.github.soyoger.sentiflow.strategies.StrategyRef;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(
+        StrategyRef.named(&quot;window_tokens&quot;),
+        StreamMode.SENTENCE,
+        4096,
+        text -&gt; text.split(&quot;\\s+&quot;).length);
+</code></pre>
+<h3 id="直接切与就近切">直接切与就近切</h3>
+<ul>
+<li><code>WindowCut.DIRECT</code>：按配置下标直接切，确定性高、成本低，但可能截断单词、数字或 URL。</li>
+<li><code>WindowCut.NEAREST</code>：优先选择附近标点或空白，找不到再硬切。</li>
+</ul>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.WindowCut;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+
+WindowStrategy nearest = WindowStrategy
+        .builder(Window.chars(30))
+        .name(&quot;nearest_chars&quot;)
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<p>窗口策略不带标点，标点不会触发切分，<code>NEAREST</code> 会退化为空白边界，再退化为硬切。需要语义边界时显式加回标点：</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.strategies.Presets;
+
+import java.util.Set;
+
+WindowStrategy marked = Presets.WINDOW_CHARS.toBuilder()
+        .name(&quot;marked&quot;)
+        .firstTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .restTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<h2 id="4-生命周期">4. 生命周期</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feed(chunk)</code></td>
+<td>追加一个字符串并返回已完成片段</td>
+</tr>
+<tr>
+<td><code>flush()</code></td>
+<td>输出剩余缓冲并复位</td>
+</tr>
+<tr>
+<td><code>flushDue()</code></td>
+<td>检查时间阈值，不关闭流</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>清空打开状态的流，用于恢复或复用</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>关闭流，之后创建新实例</td>
+</tr>
+</tbody>
+</table>
+<p><code>close()</code> 不会隐式调用 <code>flush()</code>。需要保留剩余文本时，先调用 <code>flush()</code>。</p>
+<pre><code class="language-java">stream.state();          // EMPTY / BUFFERING / CLOSED / ERROR
+stream.bufferedChars();  // 当前缓冲字符数
+stream.nextTimeout();    // 下一次时间驱动发射的秒数，或 null
+</code></pre>
+<h2 id="5-错误与恢复">5. 错误与恢复</h2>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrategyNotFoundException</code></td>
+<td>未知预设名</td>
+<td>使用有效名称或传入策略对象</td>
+</tr>
+<tr>
+<td><code>InvalidStrategyException</code></td>
+<td>策略字段非法</td>
+<td>修正构造参数</td>
+</tr>
+<tr>
+<td><code>InvalidWindowException</code></td>
+<td>窗口配置非法</td>
+<td>至少配置一个有效维度</td>
+</tr>
+<tr>
+<td><code>StreamClosedException</code></td>
+<td>关闭后继续操作</td>
+<td>创建新流</td>
+</tr>
+<tr>
+<td><code>StreamErrorStateException</code></td>
+<td>错误态继续操作</td>
+<td>调用 <code>reset()</code> 或 <code>close()</code></td>
+</tr>
+<tr>
+<td><code>LanguageNotFoundException</code></td>
+<td>未知语言编码</td>
+<td>先注册或改用内置编码</td>
+</tr>
+<tr>
+<td><code>InvalidLanguageException</code></td>
+<td>语言配置非法或重复</td>
+<td>修正字段或避免重复注册</td>
+</tr>
+<tr>
+<td><code>FormatNotFoundException</code></td>
+<td>格式没有对应解析器</td>
+<td>先注册解析器工厂</td>
+</tr>
+<tr>
+<td><code>EngineNotImplementedException</code></td>
+<td>自定义引擎集成中的可选操作不可用</td>
+<td>检查自定义引擎实现</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td><code>feed()</code> 收到 <code>null</code> 或 <code>hardLimit</code> 非正</td>
+<td>传入非空字符串与正数</td>
+</tr>
+</tbody>
+</table>
+<p><code>TokenCounter</code> 等用户组件应为纯函数。组件抛错后，应将流视为状态未知，复位后再使用。</p>
+<h2 id="6-并发约束">6. 并发约束</h2>
+<ul>
+<li>流实例不是线程安全的。</li>
+<li>不要在并发请求间共享同一个实例。</li>
+<li>不要在同一个异步实例上并发调用 <code>feed()</code>：<code>CompletableFuture</code> 的顺序不保证等于提交顺序。</li>
+<li>策略和窗口对象不可变，可以共享。</li>
+<li>迭代器是单消费者模型。</li>
+<li><code>LanguageRegistry</code> 与 <code>FormatRegistry</code> 的注册方法带同步，但注册应在启动阶段完成。</li>
+</ul>
+<h2 id="7-生产接入清单">7. 生产接入清单</h2>
+<ul>
+<li>所有完成路径都调用 <code>flush()</code>。</li>
+<li>同步时间策略要调用 <code>flushDue()</code>。</li>
+<li>token 窗口使用按内容计数的 <code>TokenCounter</code>。</li>
+<li>每个请求或会话使用独立流实例。</li>
+<li>根据内存预算设置 <code>hardLimit</code>。</li>
+<li>Markdown 原子块可能临时超过普通缓冲上界。</li>
+<li>用完后 <code>close()</code>，拉模式用 <code>try-with-resources</code>。</li>
+<li>使用真实分块源和下游组件补充集成测试。</li>
+</ul>
+<h2 id="8-性能">8. 性能</h2>
+<p>当前实现在每次 <code>feed()</code> 和缓冲压缩后重新扫描待处理缓冲：</p>
+<ul>
+<li>普通文本受 <code>hardLimit</code>、<code>restMaxLength</code> 或窗口维度约束，单次 <code>feed()</code> 开销在实践中有界。</li>
+<li>未闭合原子块（围栏、HTML 块）缓冲直到闭合或 <code>flush()</code>；单次开销随块增长。</li>
+<li>增量扫描是可能的未来优化，不是当前保证。</li>
+</ul>
+<p>细节见<a href="../design/#11-性能特征">设计说明 §11</a>。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="快速开始"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../reference/" class="btn btn-neutral float-right" title="参考手册">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../quickstart/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

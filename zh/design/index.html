@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/zh/design/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>设计说明 - SentiFlow4J</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u8bbe\u8ba1\u8bf4\u660e";
+        var mkdocs_page_input_path = "zh/design.md";
+        var mkdocs_page_url = "/sentiflow4j/zh/design/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">快速开始</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../guides/">使用指南</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">参考手册</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">扩展指南</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">设计说明</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-目标">1. 目标</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-非目标">2. 非目标</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-架构">3. 架构</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#源码结构">源码结构</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#依赖规则">依赖规则</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-核心不变量">4. 核心不变量</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-两段式切分">5. 两段式切分</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-两类策略与内置预设">6. 两类策略与内置预设</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#常规-strategy">常规 Strategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#windowstrategy">WindowStrategy</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#十档内置预设">十档内置预设</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#共用规则集">共用规则集</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#十档预设的共用默认值">十档预设的共用默认值</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#常规预设">常规预设</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#default">default</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#standard">standard</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#standard_markdown">standard_markdown</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#first_fast">first_fast</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#first_fast_capped">first_fast_capped</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tts">tts</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#窗口预设">窗口预设</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#window_chars">window_chars</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_tokens">window_tokens</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_time">window_time</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#window_hybrid">window_hybrid</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#派生变体">派生变体</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-窗口维度">7. 窗口维度</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-切点选择">8. 切点选择</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-markdown-兼容范围">9. Markdown 兼容范围</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-生命周期与并发">10. 生命周期与并发</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#11-性能特征">11. 性能特征</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#12-设计模式">12. 设计模式</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#13-决策记录">13. 决策记录</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#14-测试策略">14. 测试策略</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#15-开源与发布工程">15. 开源与发布工程</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">设计说明</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/zh/design.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="设计说明">设计说明</h1>
+<p><a href="../../design/">English</a> | <a href="../">简体中文</a></p>
+<p>本页解释 SentiFlow4J 的设计原因。准确签名和默认值见<a href="../reference/">参考手册</a>。</p>
+<h2 id="1-目标">1. 目标</h2>
+<p>SentiFlow4J 将 LLM 流式 token 规整为句子或块，供 UI、TTS、翻译等下游使用。</p>
+<ol>
+<li>纯文本与 Markdown 分开处理。</li>
+<li>同步与异步 API 共享同一套语义。</li>
+<li>切分规则数据化、可替换。</li>
+<li>默认支持中文和英文，包括混排。</li>
+<li>运行时零第三方依赖。</li>
+<li>保持文本守恒（启用 Markdown 清理时除外），不撤回已输出内容。</li>
+</ol>
+<h2 id="2-非目标">2. 非目标</h2>
+<ul>
+<li>语义或主题分块。</li>
+<li>分词与词性分析。</li>
+<li>在核心包内实现框架专用管道。</li>
+<li>完整 CommonMark 解析。</li>
+<li>HTML 清洗或内容审核。</li>
+<li>1.0 不做自动语言识别。</li>
+</ul>
+<h2 id="3-架构">3. 架构</h2>
+<pre><code class="language-text">chunk → FormatParser → BoundaryScanner → Strategy → Emitter
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流门面</td>
+<td>输入校验（只接受非空 <code>String</code>）、调度、生命周期</td>
+</tr>
+<tr>
+<td>格式解析器</td>
+<td>维护 plain/Markdown 状态和原子块</td>
+</tr>
+<tr>
+<td>边界扫描器</td>
+<td>只找候选边界，不做裁决</td>
+</tr>
+<tr>
+<td>策略</td>
+<td>决定切分、等待、合并或强制切</td>
+</tr>
+<tr>
+<td>Emitter</td>
+<td>保证文本守恒、去重和缓冲压缩</td>
+</tr>
+</tbody>
+</table>
+<h3 id="源码结构">源码结构</h3>
+<pre><code class="language-text">src/main/java/io/github/soyoger/sentiflow/
+├── engine/          # 引擎、边界扫描与切点计算
+├── enums/           # 公开枚举
+├── errors/          # 异常层次
+├── formats/         # 格式解析器与注册表
+├── languages/       # 语言配置与注册表
+├── strategies/      # 策略模型、预设、校验与解析
+├── streams/         # 同步/异步门面与迭代器包装
+├── support/         # CharSet 等内部辅助
+└── SentiFlows.java  # 门面入口与公开类型汇总
+</code></pre>
+<h3 id="依赖规则">依赖规则</h3>
+<ul>
+<li><code>strategies</code> 不依赖 <code>streams</code>。</li>
+<li><code>formats</code> 不依赖具体策略。</li>
+<li><code>languages</code> 只提供不可变数据和注册能力。</li>
+<li>核心包不依赖 LLM 框架或 SDK。</li>
+<li>示例用的 log4j2 只在 <code>examples</code> profile 中生效，不进入发布 jar。</li>
+</ul>
+<h2 id="4-核心不变量">4. 核心不变量</h2>
+<table>
+<thead>
+<tr>
+<th>不变量</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本守恒</td>
+<td>未启用 <code>stripMarkdown</code> 时 <code>String.join("", outputs) == String.join("", inputs)</code>；清理会按设计去除 Markdown 语法</td>
+</tr>
+<tr>
+<td>不回退</td>
+<td>已输出文本不修改、不撤回</td>
+</tr>
+<tr>
+<td>flush 幂等</td>
+<td>重复 <code>flush()</code> 不产生重复输出</td>
+</tr>
+<tr>
+<td>普通文本有界</td>
+<td>普通缓冲遵守配置上限</td>
+</tr>
+<tr>
+<td>原子块例外</td>
+<td>Markdown 原子块可临时超限</td>
+</tr>
+</tbody>
+</table>
+<p>分块无关是有条件的：</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>是否分块无关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符规则</td>
+<td>是</td>
+</tr>
+<tr>
+<td>内容型 <code>TokenCounter</code> 且无时间维度</td>
+<td>是</td>
+</tr>
+<tr>
+<td>默认 feed 计数 token 窗口</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>maxWait</code> 或 <code>timeout</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td>Markdown 原子块</td>
+<td>受块完整性约束</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-两段式切分">5. 两段式切分</h2>
+<p><code>first_fast</code> 家族优化首次输出延迟，同时保持后续段的语义完整。<code>default</code> 与 <code>standard</code> 全程使用同一套标点。</p>
+<ul>
+<li>首段：丰富标点和可选最小长度。</li>
+<li>后续（仅 <code>first_fast</code> 家族）：句末标点加长度上界。</li>
+<li><code>flush()</code> 复位后，下一轮重新应用首段规则。</li>
+</ul>
+<p>这是与“全流使用同一套规则”的切分器之间的主要行为差异。</p>
+<h2 id="6-两类策略与内置预设">6. 两类策略与内置预设</h2>
+<h3 id="常规-strategy">常规 <code>Strategy</code></h3>
+<p>使用标点、<code>restMaxLength</code> 和顶层 <code>timeout</code>，不包含 <code>window</code>。</p>
+<h3 id="windowstrategy"><code>WindowStrategy</code></h3>
+<p>使用显式 <code>Window</code> 和 <code>windowCut</code>，不包含 <code>restMaxLength</code> 或顶层 <code>timeout</code>。</p>
+<p>标点集默认为空，只按阈值切分；标点需要通过 <code>toBuilder()</code> 显式开启。</p>
+<p>这种划分避免常规策略携带无意义的 <code>window=null</code>，让常规 API 更小。</p>
+<h3 id="十档内置预设">十档内置预设</h3>
+<p><code>Presets</code> 恰好提供十档预设：六档常规 <code>Strategy</code>，四档 <code>WindowStrategy</code>。每档预设都是不可变实例，用 <code>toBuilder()</code> 派生变体不会修改预设本身。名称通过 <code>Presets.get(name)</code> 解析，未知名称抛 <code>StrategyNotFoundException</code>。</p>
+<table>
+<thead>
+<tr>
+<th>预设</th>
+<th>家族</th>
+<th>切分依据</th>
+<th>上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>常规</td>
+<td>中英标点</td>
+<td>仅 <code>hardLimit</code></td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>常规</td>
+<td>中英标点加多语言标点</td>
+<td>仅 <code>hardLimit</code></td>
+</tr>
+<tr>
+<td><code>standard_markdown</code></td>
+<td>常规</td>
+<td>同 <code>standard</code></td>
+<td>仅 <code>hardLimit</code></td>
+</tr>
+<tr>
+<td><code>first_fast</code></td>
+<td>常规</td>
+<td>首段丰富标点，后续仅句末标点</td>
+<td>仅 <code>hardLimit</code></td>
+</tr>
+<tr>
+<td><code>first_fast_capped</code></td>
+<td>常规</td>
+<td>同 <code>first_fast</code></td>
+<td><code>firstMinLength=4</code>、<code>restMaxLength=30</code></td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td>常规</td>
+<td>同 <code>first_fast_capped</code>，eager</td>
+<td><code>firstMinLength=4</code>、<code>restMaxLength=30</code>、<code>timeout=0.5</code></td>
+</tr>
+<tr>
+<td><code>window_chars</code></td>
+<td>窗口</td>
+<td>仅阈值</td>
+<td><code>chars=30</code></td>
+</tr>
+<tr>
+<td><code>window_tokens</code></td>
+<td>窗口</td>
+<td>仅阈值</td>
+<td><code>tokens=20</code></td>
+</tr>
+<tr>
+<td><code>window_time</code></td>
+<td>窗口</td>
+<td>仅阈值</td>
+<td><code>maxWait=0.1</code></td>
+</tr>
+<tr>
+<td><code>window_hybrid</code></td>
+<td>窗口</td>
+<td>仅阈值</td>
+<td><code>chars=30</code>、<code>tokens=20</code>、<code>maxWait=1.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="共用规则集">共用规则集</h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>字符</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Defaults.TERMINATORS</code></td>
+<td><code>，。？！：；,.?!:;</code></td>
+<td><code>zh</code> 与 <code>en</code> 语言配置的并集</td>
+</tr>
+<tr>
+<td><code>Defaults.SENTENCE_FINAL</code></td>
+<td><code>。？！.!?</code></td>
+<td>同一批语言配置的句末标点</td>
+</tr>
+<tr>
+<td><code>Defaults.MULTILINGUAL_TERMINATORS</code></td>
+<td><code>｡؟۔।॥።։។။།</code></td>
+<td>尚无内置语言配置的书写系统的句末标点</td>
+</tr>
+<tr>
+<td><code>Defaults.CLOSERS</code></td>
+<td><code>”’）》」』】</code> 与 <code>"')]}</code></td>
+<td>同一批语言配置的收尾符</td>
+</tr>
+</tbody>
+</table>
+<p>所有配置了标点集的预设共用以下边界规则：</p>
+<ul>
+<li>边界会吸收该标点，以及紧随其后的标点和收尾符。</li>
+<li><code>.</code> 后面紧跟字母或数字时不是边界；缩写或 URL 内部的 <code>.</code> 也不是边界。</li>
+<li>启用 <code>protectNumbers</code> 时，夹在两个数字之间的 <code>,</code> 或 <code>.</code> 不是边界。</li>
+<li>行首的有序列表标记（<code>1.</code> 或 <code>1)</code>）不是边界。</li>
+<li><code>confirmed</code> 时序下，位于缓冲末尾的句末标点暂不算确定边界；<code>eager</code> 会立即输出。</li>
+<li><code>flush()</code> 是唯一可以忽略所有上限和原子块的路径，并会复位首段状态。</li>
+</ul>
+<h3 id="十档预设的共用默认值">十档预设的共用默认值</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protectNumbers</code></td>
+<td><code>true</code></td>
+<td>数字之间的 <code>,</code> 或 <code>.</code> 不会被切开</td>
+</tr>
+<tr>
+<td><code>closers</code></td>
+<td><code>Defaults.CLOSERS</code></td>
+<td>收尾引号和括号与它闭合的片段保持在一起</td>
+</tr>
+<tr>
+<td><code>abbreviations</code></td>
+<td>空集</td>
+<td>除非预设显式开启，否则不豁免缩写</td>
+</tr>
+<tr>
+<td><code>stripMarkdown</code></td>
+<td><code>false</code></td>
+<td>保留 Markdown 语法</td>
+</tr>
+<tr>
+<td><code>mergeListMarkers</code></td>
+<td><code>false</code></td>
+<td>列表标记可能单独成为一段</td>
+</tr>
+<tr>
+<td><code>preserveCode</code></td>
+<td><code>true</code></td>
+<td>围栏代码块和行内代码保持原子性</td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td><code>Timing.CONFIRMED</code></td>
+<td>句末标点等待后续上下文</td>
+</tr>
+</tbody>
+</table>
+<p><code>hardLimit</code>（默认 4096）对所有预设生效，包括没有其他上限的预设。<code>stripMarkdown</code>、<code>mergeListMarkers</code>、<code>preserveCode</code> 只在 Markdown 流上生效。</p>
+<h3 id="常规预设">常规预设</h3>
+<h4 id="default"><code>default</code></h4>
+<pre><code class="language-java">Strategy DEFAULT = Strategy.of(&quot;default&quot;);
+</code></pre>
+<ul>
+<li>首段和后续段都用 <code>Defaults.TERMINATORS</code>，全流同一套规则。</li>
+<li>没有 <code>firstMinLength</code>、<code>restMaxLength</code>、<code>timeout</code>：只有 <code>hardLimit</code> 能强制切分。</li>
+<li>片段长度完全由标点决定，随输入变化。</li>
+<li>适用于一套统一标点规则就够用的场景。</li>
+</ul>
+<h4 id="standard"><code>standard</code></h4>
+<pre><code class="language-java">Strategy STANDARD = Strategy.builder()
+        .name(&quot;standard&quot;)
+        .firstTerminators(STANDARD_TERMINATORS)
+        .restTerminators(STANDARD_TERMINATORS)
+        .build();
+</code></pre>
+<ul>
+<li>在两个阶段都追加 10 个来自尚无内置语言配置的书写系统的句末标点。</li>
+<li>没有这些标点时，这类文字没有候选边界，只能等到 <code>hardLimit</code> 或 <code>flush()</code>。</li>
+<li>其余与 <code>default</code> 相同：没有长度或时间上界。</li>
+<li>适用于中英与其他文字混排的多语言流。</li>
+</ul>
+<h4 id="standard_markdown"><code>standard_markdown</code></h4>
+<pre><code class="language-java">Strategy STANDARD_MARKDOWN = STANDARD.toBuilder()
+        .name(&quot;standard_markdown&quot;)
+        .abbreviations(EnProfile.EN.abbreviations())
+        .stripMarkdown(true)
+        .mergeListMarkers(true)
+        .build();
+</code></pre>
+<ul>
+<li>标点集与 <code>standard</code> 相同，额外加入英文缩写表，因此 <code>dr.</code>、<code>e.g.</code>、<code>u.s.</code> 不会触发切分。</li>
+<li><code>stripMarkdown=true</code> 会去除输出文本中的 Markdown 语法，这是文本守恒的既定例外。</li>
+<li><code>mergeListMarkers=true</code> 会去掉列表标记但保留缩进，标记不会单独成段。</li>
+<li><code>preserveCode=true</code> 在清理语法的同时保留围栏代码块和行内代码。</li>
+<li>适用于以纯文本渲染的 Markdown 模型输出。</li>
+</ul>
+<h4 id="first_fast"><code>first_fast</code></h4>
+<pre><code class="language-java">Strategy FIRST_FAST = Strategy.builder()
+        .name(&quot;first_fast&quot;)
+        .restTerminators(Defaults.SENTENCE_FINAL)
+        .build();
+</code></pre>
+<ul>
+<li>首段使用 <code>Defaults.TERMINATORS</code>，第一个逗号或冒号就能放出开头文本。</li>
+<li>后续段只用 <code>。？！.!?</code>，保持语义完整。</li>
+<li>没有长度或时间上界；<code>flush()</code> 之后下一轮重新应用首段规则。</li>
+<li>适用于首字延迟比早期粒度更重要的场景。</li>
+</ul>
+<h4 id="first_fast_capped"><code>first_fast_capped</code></h4>
+<pre><code class="language-java">Strategy FIRST_FAST_CAPPED = FIRST_FAST.toBuilder()
+        .name(&quot;first_fast_capped&quot;)
+        .firstMinLength(4)
+        .restMaxLength(30)
+        .build();
+</code></pre>
+<ul>
+<li><code>firstMinLength=4</code> 要求首个边界落在偏移 4 或之后，避免一两个字符的开场单独输出。</li>
+<li><code>restMaxLength=30</code> 在后续段缓冲超过 30 字符时强制切分；首段不受影响。</li>
+<li>强制切分固定使用 <code>nearest</code>：先标点，再空白，最后硬切。数字、版本号和 URL 最多可把偏移外推两次，每次 25%。</li>
+<li>适用于字幕和语音场景，长段无标点文本仍需有界。</li>
+</ul>
+<h4 id="tts"><code>tts</code></h4>
+<pre><code class="language-java">Strategy TTS = FIRST_FAST_CAPPED.toBuilder()
+        .name(&quot;tts&quot;)
+        .stripMarkdown(true)
+        .preserveCode(false)
+        .timeout(0.5)
+        .timing(Timing.EAGER)
+        .build();
+</code></pre>
+<ul>
+<li>继承 <code>firstMinLength=4</code>、<code>restMaxLength=30</code> 和两段式标点。</li>
+<li><code>timing=EAGER</code> 在看到已配置标点时立即输出，不等后续上下文；下一个 token 才到的收尾引号会落到后一段。</li>
+<li><code>timeout=0.5</code> 在半秒没有新输入时放出待处理文本，放出时仍通过 <code>nearest</code> 优先标点。</li>
+<li><code>stripMarkdown=true</code> 配合 <code>preserveCode=false</code>，Markdown 语法和代码内容都会被去除，因为语音不该朗读标记或代码。</li>
+<li>适用于实时语音合成。</li>
+</ul>
+<h3 id="窗口预设">窗口预设</h3>
+<p>四档都是 <code>WindowStrategy</code>，<code>windowCut=WindowCut.DIRECT</code>，标点集为空，且都没有 <code>restMaxLength</code> 或顶层 <code>timeout</code>。只有阈值能切分：direct 切点取 <code>max(1, limit)</code>，刻意绕过标点、空白和原子保护。<code>flush()</code> 仍然放出尾部残句。</p>
+<h4 id="window_chars"><code>window_chars</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_CHARS = WindowStrategy.builder(Window.chars(30))
+        .name(&quot;window_chars&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>缓冲达到 30 字符即输出，切点就是偏移 30。</li>
+<li>分块无关：同一段文本无论怎么分块，输出片段都相同。</li>
+<li>可能把单词、数字或 URL 切成两半。</li>
+<li>适用于固定字符预算比单词完整性更重要的场景。</li>
+</ul>
+<h4 id="window_tokens"><code>window_tokens</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_TOKENS = WindowStrategy.builder(Window.tokens(20))
+        .name(&quot;window_tokens&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>token 计数达到 20 时触发。未注入 <code>TokenCounter</code> 时，计数是上次输出以来的非空 <code>feed()</code> 次数，切点是整个缓冲，因此片段长度取决于分块方式。</li>
+<li>注入 <code>TokenCounter</code> 后，阈值会通过一个小型词法切分映射回字符偏移，切点保持确定且分块无关。</li>
+<li>适用于下游按 token 计费或限速的场景。</li>
+</ul>
+<h4 id="window_time"><code>window_time</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_TIME = WindowStrategy.builder(Window.maxWait(0.1))
+        .name(&quot;window_time&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>缓冲非空累计满 100 毫秒后输出整个缓冲。</li>
+<li><code>maxWait</code> 度量缓冲年龄而非空闲时间，因此持续输入的流也大致每 100 毫秒输出一次。</li>
+<li>定时器在 <code>feed()</code> 和 <code>flushDue()</code> 中评估；生产者停止输入时，需要 <code>flushDue()</code> 或 <code>flush()</code> 才能放出文本。</li>
+<li>适用于片段长度可变但延迟敏感的 UI。</li>
+</ul>
+<h4 id="window_hybrid"><code>window_hybrid</code></h4>
+<pre><code class="language-java">WindowStrategy WINDOW_HYBRID = WindowStrategy.builder(
+                new Window(30, 20, 1.0, null, WindowMode.ANY))
+        .name(&quot;window_hybrid&quot;)
+        .windowCut(WindowCut.DIRECT)
+        .build();
+</code></pre>
+<ul>
+<li>默认 <code>WindowMode.ANY</code>，任一维度满足即触发：30 字符、20 token 或 1 秒，谁先到谁生效。</li>
+<li>切点取按 <code>chars</code>、<code>tokens</code>、<code>max_wait</code>、<code>timeout</code> 稳定顺序第一个触发的维度。</li>
+<li><code>toBuilder().window(new Window(30, 20, 1.0, null, WindowMode.ALL))</code> 要求所有维度都满足，并取最后一个触发维度的偏移。</li>
+<li>适合作为通用上界：负载高时片段短，流停滞时有时间兜底。</li>
+</ul>
+<h3 id="派生变体">派生变体</h3>
+<pre><code class="language-java">WindowStrategy short20 = Presets.WINDOW_CHARS.toBuilder()
+        .window(Window.chars(20))
+        .build();
+
+WindowStrategy marked = Presets.WINDOW_CHARS.toBuilder()
+        .firstTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .restTerminators(Set.of('。', '！', '？', '.', '!', '?'))
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<ul>
+<li><code>toBuilder()...build()</code> 会重新校验并返回新的不可变实例，预设本身不会被修改。</li>
+<li>给窗口策略补回标点集就重新启用标点切分，此时 <code>nearest</code> 依次退化为标点、空白、硬切。</li>
+<li>两个家族不能混用：<code>Strategy</code> 没有 <code>window</code>，<code>WindowStrategy</code> 没有 <code>restMaxLength</code> 和顶层 <code>timeout</code>。</li>
+</ul>
+<h2 id="7-窗口维度">7. 窗口维度</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>度量</th>
+<th>起点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chars</code></td>
+<td>缓冲字符数</td>
+<td>开始缓冲时</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td>feed 次数或注入计数器</td>
+<td>开始缓冲时</td>
+</tr>
+<tr>
+<td><code>maxWait</code></td>
+<td>累计时间</td>
+<td>缓冲首次非空</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>空闲时间</td>
+<td>最后一次 <code>feed()</code></td>
+</tr>
+</tbody>
+</table>
+<p>默认使用 <code>WindowMode.ANY</code>，以保留延迟上界。<code>ALL</code> 只用于所有条件都必须满足的特殊场景。</p>
+<h2 id="8-切点选择">8. 切点选择</h2>
+<p><code>direct</code> 优先保证确定性下标和低成本，可能截断单词、数字或 URL。</p>
+<p><code>nearest</code> 优先保护语义边界：</p>
+<ol>
+<li>最近标点和收尾符。</li>
+<li>空白或 token 边界。</li>
+<li>硬切。</li>
+</ol>
+<p>没有标点集时，<code>nearest</code> 退化为空白边界，再退化为硬切。</p>
+<p>常规 <code>restMaxLength</code> 固定使用 <code>nearest</code>。</p>
+<h2 id="9-markdown-兼容范围">9. Markdown 兼容范围</h2>
+<p>解析器覆盖实用子集：</p>
+<ul>
+<li>ATX 标题。</li>
+<li>反引号或波浪号围栏代码块。</li>
+<li>单反引号和多反引号行内代码。</li>
+<li>块级 HTML 标签与注释，保护到空行为止。</li>
+<li>强调、列表、引用、链接、图片、表格、分割线。</li>
+<li>硬换行。</li>
+</ul>
+<p>块模式（<code>StreamMode.BLOCK</code>）按块结构而非句子标点输出：完整表格行、整行标题与分割线、以空行分隔的段落，以及原子的围栏代码块或 HTML 块。列表标记与首句保持在一起。</p>
+<p>围栏代码块闭合本身不是块终止信号，这一点与 Python 版保持一致：闭合后仍需空行或 <code>flush()</code> 才输出。</p>
+<p>不承诺完整 CommonMark、脚注解析、实体解码、数学渲染或嵌套块语义保真。</p>
+<p>降级规则：</p>
+<ul>
+<li>未闭合围栏：输入结束时作为完整代码块输出。</li>
+<li>未闭合行内代码：把反引号当普通字符。</li>
+<li>畸形表格：降级为段落，不丢字。</li>
+<li>未知 Markdown：降级为普通文本。</li>
+</ul>
+<p>优先级：</p>
+<ol>
+<li>文本守恒。</li>
+<li>原子块完整性。</li>
+<li>窗口、<code>restMaxLength</code> 和 <code>hardLimit</code>。</li>
+<li>句子标点。</li>
+</ol>
+<p>窗口预设不配置标点，第 4 条对它们不生效。</p>
+<h2 id="10-生命周期与并发">10. 生命周期与并发</h2>
+<pre><code class="language-text">EMPTY → BUFFERING → EMPTY
+  │          │
+  │          └── flush() → EMPTY
+  └── close() → CLOSED
+</code></pre>
+<ul>
+<li>流实例不是线程安全的。</li>
+<li>异步实例不接受并发 <code>feed()</code>；<code>CompletableFuture</code> 不保证提交顺序等于完成顺序。</li>
+<li>策略和窗口对象不可变，可共享。</li>
+<li>取消异常原样传播。</li>
+<li><code>close()</code> 不隐式调用 <code>flush()</code>。</li>
+</ul>
+<h2 id="11-性能特征">11. 性能特征</h2>
+<p>当前实现在每次 <code>feed()</code> 和压缩后重新分析待处理缓冲。这保证任意分块边界下偏移正确，代价是重复扫描已缓冲文本。</p>
+<ul>
+<li>普通文本受 <code>hardLimit</code>、<code>restMaxLength</code> 或窗口维度约束，待处理缓冲及单次 <code>feed()</code> 开销在实践中有界。</li>
+<li>原子块（未闭合围栏、未闭合 HTML 块）是例外：缓冲直到闭合或显式 <code>flush()</code>，单次开销随块增长。</li>
+<li>输出按已消费偏移压缩缓冲；候选边界不跨 <code>feed()</code> 缓存。</li>
+<li>增量扫描是可能的未来优化，不是当前保证。</li>
+</ul>
+<p>接入不可信或超长原子内容时，应限制输入规模，并用 <code>flush()</code> 作为兜底。</p>
+<h2 id="12-设计模式">12. 设计模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>规则与流编排分离</td>
+</tr>
+<tr>
+<td>State</td>
+<td>生命周期和 Markdown 状态机</td>
+</tr>
+<tr>
+<td>Chain of Responsibility</td>
+<td>Parser → Scanner → Strategy → Emitter</td>
+</tr>
+<tr>
+<td>Adapter</td>
+<td>四种格式/同步门面共享语义</td>
+</tr>
+<tr>
+<td>Factory Method</td>
+<td>包装入口按格式创建流</td>
+</tr>
+<tr>
+<td>Immutable Value Object</td>
+<td><code>Window</code>、<code>Strategy</code>、<code>WindowStrategy</code>、<code>LanguageProfile</code>、<code>Span</code></td>
+</tr>
+<tr>
+<td>Template Method</td>
+<td>同步/异步共享 <code>BaseStream</code> 生命周期模板</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>语言和格式扩展点</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-决策记录">13. 决策记录</h2>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用 <code>Sentences.of()</code> / <code>SentiFlows.sentences()</code> 包装</td>
+<td>输出单位是句子或块，不提供 <code>split</code> 别名</td>
+</tr>
+<tr>
+<td>四个流门面</td>
+<td>plain 与 Markdown 状态机不同，同步与异步调度不同</td>
+</tr>
+<tr>
+<td>两类策略</td>
+<td>常规策略不应携带无用的 <code>window=null</code></td>
+</tr>
+<tr>
+<td>十档预设</td>
+<td>六档常规覆盖常见行为，四档窗口覆盖显式上界</td>
+</tr>
+<tr>
+<td><code>first_fast</code> 预设的两段式切分</td>
+<td>首句延迟和后续语义完整性需要不同规则；其他预设保持同一套规则</td>
+</tr>
+<tr>
+<td>分开 <code>maxWait</code> 与 <code>timeout</code></td>
+<td>最长等待和空闲残句是不同问题</td>
+</tr>
+<tr>
+<td><code>firstMinLength=4</code></td>
+<td>避免过短开场，同时让常见首句快速输出</td>
+</tr>
+<tr>
+<td><code>restMaxLength=30</code></td>
+<td>适合语音和字幕片段</td>
+</tr>
+<tr>
+<td>窗口默认 <code>direct</code></td>
+<td>上界确定、处理成本低</td>
+</tr>
+<tr>
+<td>窗口预设不带标点</td>
+<td>窗口语义是纯上界截取，标点会让片段长度不可预测</td>
+</tr>
+<tr>
+<td>不提供全局可变策略注册表</td>
+<td>避免共享状态和跨请求意外修改</td>
+</tr>
+<tr>
+<td>行为以 Python 版为基准</td>
+<td>两端同一份输入应得到相同输出，降低跨语言迁移成本</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-测试策略">14. 测试策略</h2>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门面</td>
+<td>版本、工厂方法、公开类型</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>枚举、默认值、不可变性、校验、预设</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>内置语言、组合、注册、校验</td>
+</tr>
+<tr>
+<td>格式</td>
+<td>plain 解析器、Markdown 契约、注册表</td>
+</tr>
+<tr>
+<td>流</td>
+<td>构造、生命周期、同步/异步、异常</td>
+</tr>
+<tr>
+<td>引擎</td>
+<td>切点选择、窗口维度、原子块、边界规则</td>
+</tr>
+</tbody>
+</table>
+<p>时间测试应使用可注入时钟（<code>StreamingSplitEngine.Builder.clock(LongSupplier)</code>），避免真实 sleep。</p>
+<h2 id="15-开源与发布工程">15. 开源与发布工程</h2>
+<p>仓库必需文件：</p>
+<ul>
+<li><code>LICENSE</code></li>
+<li><code>README.md</code> 与 <code>README.zh-CN.md</code></li>
+<li><code>pom.xml</code></li>
+<li>CI 工作流</li>
+</ul>
+<p>打包约束：</p>
+<ul>
+<li>标准 Maven 布局，源码在 <code>src/main/java</code>。</li>
+<li>示例在 <code>src/examples/java</code>，只在 <code>examples</code> profile 下参与编译。</li>
+<li>当前版本无运行时依赖。</li>
+<li>Java 21 基线。</li>
+<li>示例用的日志配置不进入发布 jar。</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../extending/" class="btn btn-neutral float-left" title="扩展指南"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../extending/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

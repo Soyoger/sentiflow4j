@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://soyoger.github.io/sentiflow4j/guides/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Guides - SentiFlow4J</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Guides";
+        var mkdocs_page_input_path = "en/guides.md";
+        var mkdocs_page_url = "/sentiflow4j/guides/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> SentiFlow4J
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quickstart</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Guides</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-streaming-model">1. Streaming model</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#push-mode">Push mode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pull-mode">Pull mode</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#async-push-mode">Async push mode</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-markdown">2. Markdown</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sentence-and-block-modes">Sentence and block modes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-timing-and-windows">3. Timing and windows</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sync-time-driving">Sync time driving</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#token-windows">Token windows</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#direct-and-nearest-cuts">Direct and nearest cuts</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-lifecycle">4. Lifecycle</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-errors-and-recovery">5. Errors and recovery</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-concurrency-constraints">6. Concurrency constraints</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-production-checklist">7. Production checklist</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-performance">8. Performance</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extending/">Extending</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../design/">Design</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">SentiFlow4J</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Guides</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Soyoger/sentiflow4j/edit/main/docs/en/guides.md">Edit on Soyoger/sentiflow4j</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="guides">Guides</h1>
+<p><a href="./">English</a> | <a href="../zh/guides/">简体中文</a></p>
+<h2 id="1-streaming-model">1. Streaming model</h2>
+<p>SentiFlow4J exposes four stream facades and two pull-mode entry points.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Input</th>
+<th>Output style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SentenceStream</code></td>
+<td>Synchronous plain-text chunks</td>
+<td>Push</td>
+</tr>
+<tr>
+<td><code>MarkdownStream</code></td>
+<td>Synchronous Markdown chunks</td>
+<td>Push</td>
+</tr>
+<tr>
+<td><code>AsyncStreams.AsyncSentenceStream</code></td>
+<td>Asynchronous plain-text chunks</td>
+<td>Push</td>
+</tr>
+<tr>
+<td><code>AsyncStreams.AsyncMarkdownStream</code></td>
+<td>Asynchronous Markdown chunks</td>
+<td>Push</td>
+</tr>
+<tr>
+<td><code>Sentences.of()</code></td>
+<td>Synchronous <code>Iterable&lt;String&gt;</code></td>
+<td>Pull</td>
+</tr>
+<tr>
+<td><code>SentiFlows.sentences()</code></td>
+<td>Synchronous <code>Iterable&lt;String&gt;</code></td>
+<td>Pull</td>
+</tr>
+</tbody>
+</table>
+<h3 id="push-mode">Push mode</h3>
+<p>Use push mode when the application controls arrival of chunks, scheduling, or backpressure.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(&quot;default&quot;);
+
+for (String chunk : chunks) {
+    for (String sentence : stream.feed(chunk)) {
+        handle(sentence);
+    }
+}
+
+for (String sentence : stream.flush()) {
+    handle(sentence);
+}
+
+stream.close();
+</code></pre>
+<h3 id="pull-mode">Pull mode</h3>
+<p>When input is already an <code>Iterable</code>, <code>Sentences.of()</code> returns a lazy <code>Stream&lt;String&gt;</code>.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamFormat;
+import io.github.soyoger.sentiflow.streams.Sentences;
+
+Sentences.of(chunks, StreamFormat.PLAIN)
+        .forEach(this::handle);
+</code></pre>
+<p>The wrapper closes the underlying stream on <code>Stream.close()</code>. Use try-with-resources or <code>onClose</code>:</p>
+<pre><code class="language-java">try (var sentences = Sentences.of(chunks, StreamFormat.PLAIN)) {
+    sentences.forEach(this::handle);
+}
+</code></pre>
+<h3 id="async-push-mode">Async push mode</h3>
+<p>The async facade submits each operation to an <code>Executor</code> and returns <code>CompletableFuture</code>.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.AsyncStreams;
+
+import java.util.concurrent.Executors;
+
+var executor = Executors.newVirtualThreadPerTaskExecutor();
+var stream = new AsyncStreams.AsyncSentenceStream(&quot;first_fast&quot;, executor);
+
+for (String chunk : chunks) {
+    stream.feed(chunk).thenAccept(segments -&gt; segments.forEach(this::handle));
+}
+stream.flush().thenAccept(segments -&gt; segments.forEach(this::handle));
+stream.close();
+</code></pre>
+<h2 id="2-markdown">2. Markdown</h2>
+<p><code>MarkdownStream</code> and <code>AsyncMarkdownStream</code> default to <code>standard_markdown</code>.</p>
+<p>The Markdown parser protects atomic blocks first, then the sentence strategy applies:</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Target behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fenced code block</td>
+<td>Emitted as one complete block</td>
+</tr>
+<tr>
+<td>Inline code</td>
+<td>Never split inside backticks</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Emitted as whole rows or whole table, never a half row</td>
+</tr>
+<tr>
+<td>Heading, quote</td>
+<td>Sentence-level inside the line, block boundary also emitted</td>
+</tr>
+<tr>
+<td>List item</td>
+<td>Marker merged with the first sentence</td>
+</tr>
+<tr>
+<td>HTML block</td>
+<td>Preserved atomically until a blank line</td>
+</tr>
+<tr>
+<td>Unknown Markdown</td>
+<td>Degrades to plain text, no character loss</td>
+</tr>
+</tbody>
+</table>
+<p>The parser covers a practical Markdown subset, not full CommonMark. Unclosed fences, malformed tables, and unknown constructs must degrade safely.</p>
+<h3 id="sentence-and-block-modes">Sentence and block modes</h3>
+<ul>
+<li><code>StreamMode.SENTENCE</code>: emit sentence-sized segments while respecting atomic blocks.</li>
+<li><code>StreamMode.BLOCK</code>: emit blocks such as paragraphs, headings, list items, tables, and fences.</li>
+</ul>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamMode;
+import io.github.soyoger.sentiflow.strategies.StrategyRef;
+import io.github.soyoger.sentiflow.streams.MarkdownStream;
+
+MarkdownStream stream = new MarkdownStream(
+        StrategyRef.named(&quot;standard_markdown&quot;), StreamMode.BLOCK, 4096, null);
+</code></pre>
+<p>Block mode cuts on exactly three signals: a whole table row, a whole heading or thematic break line, and a blank-line separated paragraph.</p>
+<p>A closed fence is <strong>not</strong> a block terminator by itself: the block keeps buffering after the closing fence until a blank line arrives or <code>flush()</code> is called. This matches the Python reference.</p>
+<h2 id="3-timing-and-windows">3. Timing and windows</h2>
+<p>Two timing concepts are deliberately separate:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Starts at</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Window.maxWait</code></td>
+<td>First non-empty buffer</td>
+<td>Cap total wait</td>
+</tr>
+<tr>
+<td><code>Window.timeout</code></td>
+<td>Last <code>feed()</code></td>
+<td>Flush idle residue</td>
+</tr>
+<tr>
+<td><code>Strategy.timeout</code></td>
+<td>Last <code>feed()</code></td>
+<td>Idle timeout for regular strategies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sync-time-driving">Sync time driving</h3>
+<p>Sync streams run no background timer. The caller drives time-based emission via <code>flushDue()</code>.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(&quot;window_time&quot;);
+
+for (String chunk : chunks) {
+    for (String sentence : stream.feed(chunk)) {
+        handle(sentence);
+    }
+    for (String sentence : stream.flushDue()) {
+        handle(sentence);
+    }
+}
+
+for (String sentence : stream.flush()) {
+    handle(sentence);
+}
+</code></pre>
+<p><code>nextTimeout()</code> returns the seconds until the next time-driven emission, suitable for scheduling; it returns <code>null</code> when no time dimension exists.</p>
+<h3 id="token-windows">Token windows</h3>
+<p>Without an injected counter, each <code>feed()</code> counts as one token. That controls pacing, but results depend on chunk boundaries.</p>
+<p>Inject a <code>TokenCounter</code> (functional interface, <code>int count(String text)</code>) for model-token semantics or chunk-independent results.</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.StreamMode;
+import io.github.soyoger.sentiflow.strategies.StrategyRef;
+import io.github.soyoger.sentiflow.streams.SentenceStream;
+
+SentenceStream stream = new SentenceStream(
+        StrategyRef.named(&quot;window_tokens&quot;),
+        StreamMode.SENTENCE,
+        4096,
+        text -&gt; text.split(&quot;\\s+&quot;).length);
+</code></pre>
+<h3 id="direct-and-nearest-cuts">Direct and nearest cuts</h3>
+<ul>
+<li><code>WindowCut.DIRECT</code>: cut at the configured offset. Deterministic and cheap, but may split words, numbers, or URLs.</li>
+<li><code>WindowCut.NEAREST</code>: prefer nearby punctuation or whitespace, fall back to a hard cut.</li>
+</ul>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.enums.WindowCut;
+import io.github.soyoger.sentiflow.strategies.Window;
+import io.github.soyoger.sentiflow.strategies.WindowStrategy;
+
+WindowStrategy nearest = WindowStrategy
+        .builder(Window.chars(30))
+        .name(&quot;nearest_chars&quot;)
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<p>Window strategies carry no terminators, so punctuation never triggers a cut; <code>NEAREST</code> degrades to whitespace and then to a hard cut. Opt back into punctuation for semantic boundaries:</p>
+<pre><code class="language-java">import io.github.soyoger.sentiflow.strategies.Presets;
+
+import java.util.Set;
+
+WindowStrategy marked = Presets.WINDOW_CHARS.toBuilder()
+        .name(&quot;marked&quot;)
+        .firstTerminators(Set.of('.', '!', '?', '。', '！', '？'))
+        .restTerminators(Set.of('.', '!', '?', '。', '！', '？'))
+        .windowCut(WindowCut.NEAREST)
+        .build();
+</code></pre>
+<h2 id="4-lifecycle">4. Lifecycle</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feed(chunk)</code></td>
+<td>Append one string, return completed segments</td>
+</tr>
+<tr>
+<td><code>flush()</code></td>
+<td>Emit the remaining buffer and reset</td>
+</tr>
+<tr>
+<td><code>flushDue()</code></td>
+<td>Check time thresholds without closing</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>Discard open state, for recovery or reuse</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Close the stream; create a new instance afterwards</td>
+</tr>
+</tbody>
+</table>
+<p><code>close()</code> does not call <code>flush()</code> implicitly. Call <code>flush()</code> first to keep the remaining text.</p>
+<pre><code class="language-java">stream.state();          // EMPTY / BUFFERING / CLOSED / ERROR
+stream.bufferedChars();  // buffered characters right now
+stream.nextTimeout();    // seconds to next time-driven emission, or null
+</code></pre>
+<h2 id="5-errors-and-recovery">5. Errors and recovery</h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Meaning</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrategyNotFoundException</code></td>
+<td>Unknown preset name</td>
+<td>Use a valid name or pass a strategy object</td>
+</tr>
+<tr>
+<td><code>InvalidStrategyException</code></td>
+<td>Invalid strategy field</td>
+<td>Fix the constructor arguments</td>
+</tr>
+<tr>
+<td><code>InvalidWindowException</code></td>
+<td>Invalid window configuration</td>
+<td>Configure at least one valid dimension</td>
+</tr>
+<tr>
+<td><code>StreamClosedException</code></td>
+<td>Operation after close</td>
+<td>Create a new stream</td>
+</tr>
+<tr>
+<td><code>StreamErrorStateException</code></td>
+<td>Operation in error state</td>
+<td>Call <code>reset()</code> or <code>close()</code></td>
+</tr>
+<tr>
+<td><code>LanguageNotFoundException</code></td>
+<td>Unknown language code</td>
+<td>Register it first or use a built-in code</td>
+</tr>
+<tr>
+<td><code>InvalidLanguageException</code></td>
+<td>Invalid or duplicate language</td>
+<td>Fix fields or avoid duplicate registration</td>
+</tr>
+<tr>
+<td><code>FormatNotFoundException</code></td>
+<td>No parser for the format</td>
+<td>Register a parser factory first</td>
+</tr>
+<tr>
+<td><code>EngineNotImplementedException</code></td>
+<td>Optional operation unavailable in a custom engine</td>
+<td>Check the custom engine</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td><code>feed()</code> got <code>null</code>, or <code>hardLimit</code> is not positive</td>
+<td>Pass a non-empty string and a positive limit</td>
+</tr>
+</tbody>
+</table>
+<p>User components such as <code>TokenCounter</code> should be pure. After they throw, treat the stream as unknown state and reset before reuse.</p>
+<h2 id="6-concurrency-constraints">6. Concurrency constraints</h2>
+<ul>
+<li>Stream instances are not thread-safe.</li>
+<li>Do not share one instance across concurrent requests.</li>
+<li>Do not call <code>feed()</code> concurrently on the same async instance: <code>CompletableFuture</code> order does not guarantee submission order.</li>
+<li>Strategy and window objects are immutable and shareable.</li>
+<li>Iterators are single-consumer.</li>
+<li><code>LanguageRegistry</code> and <code>FormatRegistry</code> registration methods are synchronized, but registration belongs at startup.</li>
+</ul>
+<h2 id="7-production-checklist">7. Production checklist</h2>
+<ul>
+<li>Call <code>flush()</code> on every completion path.</li>
+<li>Call <code>flushDue()</code> for sync time-based strategies.</li>
+<li>Use a content-based <code>TokenCounter</code> for token windows.</li>
+<li>Use one stream instance per request or session.</li>
+<li>Set <code>hardLimit</code> for your memory budget.</li>
+<li>Markdown atomic blocks may temporarily exceed ordinary bounds.</li>
+<li>Call <code>close()</code> when done; use try-with-resources in pull mode.</li>
+<li>Add integration tests with real chunk sources and downstream components.</li>
+</ul>
+<h2 id="8-performance">8. Performance</h2>
+<p>The current implementation rescans the pending buffer on every <code>feed()</code> and after compaction:</p>
+<ul>
+<li>Plain text is bounded by <code>hardLimit</code>, <code>restMaxLength</code>, or window dimensions, so per-<code>feed()</code> cost is bounded in practice.</li>
+<li>Unclosed atomic blocks (fences, HTML blocks) buffer until closed or <code>flush()</code>; per-call cost grows with block size.</li>
+<li>Incremental scanning is a possible future optimization, not a current guarantee.</li>
+</ul>
+<p>See <a href="../design/#11-performance-characteristics">Design §11</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="Quickstart"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../reference/" class="btn btn-neutral float-right" title="Reference">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Soyoger/sentiflow4j" class="fa fa-code-fork" style="color: #fcfcfc"> Soyoger/sentiflow4j</a>
+        </span>
+    
+    
+      <span><a href="../quickstart/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
