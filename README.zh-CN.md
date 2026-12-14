@@ -7,6 +7,8 @@
 
 [English](./README.md) | 简体中文
 
+**文档：** <https://soyoger.github.io/sentiflow4j/>
+
 > 按自然语言句子逻辑，规整流式 Token 输出的 Java 库。
 
 大模型流式返回的 token 是按模型分词的切碎片段，不是按句子切的：

@@ -7,6 +7,8 @@
 
 English | [简体中文](./README.zh-CN.md)
 
+**Docs:** <https://soyoger.github.io/sentiflow4j/>
+
 > A Java library that normalizes streaming LLM token output into natural-language sentences.
 
 LLM streaming responses arrive as tokenizer fragments, not sentences:

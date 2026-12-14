@@ -40,3 +40,10 @@ site/
 # Python (MkDocs hook)
 __pycache__/
 *.pyc
+
+# Secrets and local credentials
+.env
+*.pem
+*.key
+*.p12
+settings.xml
