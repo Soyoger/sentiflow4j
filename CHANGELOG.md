@@ -13,6 +13,9 @@ All notable changes to this project are documented in this file. The format foll
 First release: SentiFlow4J is a Java port of the Python reference
 [SentiFlow](https://github.com/Soyoger/sentiflow) and splits streaming LLM token output into complete sentences.
 
+Published to [Maven Central](https://central.sonatype.com/artifact/io.github.soyoger/sentiflow4j) as
+`io.github.soyoger:sentiflow4j:1.0.0`.
+
 ### Added
 
 - Ten built-in strategy presets covering default, standard, Markdown, TTS, and four window strategies.

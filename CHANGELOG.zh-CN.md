@@ -12,6 +12,9 @@
 首个版本：SentiFlow4J 是 Python 参考实现 [SentiFlow](https://github.com/Soyoger/sentiflow) 的 Java 移植，
 把大模型流式返回的 token 切成完整句子。
 
+已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.soyoger/sentiflow4j)，
+坐标 `io.github.soyoger:sentiflow4j:1.0.0`。
+
 ### 新增
 
 - 十套内置策略预设，覆盖默认、标准、Markdown、TTS 与四种窗口策略。
